@@ -1,0 +1,19 @@
+{
+  "ticket_id": "INC-90001",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "submitted_by": "Test Submitter",
+  "contact_phone": "+91-70000-00000",
+  "date_opened": "2026-12-07T13:20:00+05:30",
+  "priority": "P2",
+  "category": "Printers",
+  "subcategory": "Garbled Text",
+  "subject": "Receipt printer printing garbled characters at the counter",
+  "description": "The Epson receipt printer at the front counter has started printing random symbols and garbled characters instead of the order text since the lunch rush began. Paper feed is fine and the printer shows as online. We switched it off and on once but the receipts still come out unreadable. Orders are being delayed because staff have to write tickets by hand.",
+  "asset_id": "PRN-0001-P1",
+  "system_version": "EpsonTM-T88VI v1.12",
+  "tags": ["printer", "garbled-text"],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": []
+}

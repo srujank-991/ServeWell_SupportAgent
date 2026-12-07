@@ -1,0 +1,238 @@
+{
+  "run_at": "2026-12-07T21:15:59",
+  "mode": "OFFLINE",
+  "model": null,
+  "auto_approve": true,
+  "ticket": {
+    "ticket_id": "INC-00004",
+    "store_id": "SW-0110",
+    "store_name": "ServeWell - Paschim Vihar",
+    "submitted_by": "Rajesh Shetty",
+    "contact_phone": "+91-93550-73956",
+    "date_opened": "2025-12-10T08:30:00+05:30",
+    "priority": "P3",
+    "category": "POS",
+    "subcategory": "PIN Pad",
+    "subject": "PIN pad not responding on Terminal 1",
+    "description": "PIN pad on main counter terminal stopped accepting input this morning. Card transactions are pending. Customer queue building up. Needs urgent attention.",
+    "asset_id": "POS-0110-T1",
+    "system_version": "FoodTech POS v4.2.3",
+    "tags": [
+      "pos",
+      "pin-pad"
+    ],
+    "escalation_flag": false,
+    "related_tickets": [],
+    "ticket_history": [],
+    "resolution_notes": null,
+    "status": "Open"
+  },
+  "result": {
+    "ticket_id": "INC-00004",
+    "checks": [
+      {
+        "name": "retrieval",
+        "passed": true,
+        "message": "Runbook match ok (score 62.7)."
+      },
+      {
+        "name": "confidence",
+        "passed": true,
+        "message": "Routing confidence ok."
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "message": "All 6 steps cite a retrieved runbook section."
+      },
+      {
+        "name": "unsafe_content",
+        "passed": true,
+        "message": "No unsafe instructions."
+      }
+    ],
+    "enriched": {
+      "warnings": [
+        "Asset warranty expired on 2024-08-03."
+      ],
+      "asset_found": true,
+      "asset": {
+        "asset_id": "POS-0110-T1",
+        "store_id": "SW-0110",
+        "asset_type": "POS Terminal",
+        "make": "FoodTech POS",
+        "model": "FoodTech POS Terminal 1",
+        "system_version": "FoodTech POS v4.2.3",
+        "serial_number": "FT673896",
+        "install_date": "2021-08-03",
+        "last_service_date": "2023-06-22",
+        "warranty_expiry": "2024-08-03"
+      },
+      "store": {
+        "store_id": "SW-0110",
+        "store_name": "ServeWell - Paschim Vihar",
+        "city": "Delhi",
+        "neighborhood": "Paschim Vihar",
+        "store_type": "franchise",
+        "region_manager": "Rekha Mishra",
+        "support_phone": "+91-96143-43862"
+      },
+      "sla": {
+        "priority": "P3",
+        "category": "POS",
+        "first_response_minutes": "60",
+        "resolution_target_minutes": "480",
+        "escalation_to_l2_minutes": "180"
+      },
+      "known_bugs": [
+        "Rare PIN pad timeout on dual-boot hardware (Yes — disable dual-boot mode)"
+      ],
+      "history_count": 0,
+      "description_length": 153
+    },
+    "similar_cases": [
+      {
+        "id": "INC-00229",
+        "score": 40.31,
+        "routing": "l2_escalation",
+        "docs": [
+          "runbooks/pos-pin-pad.md",
+          "runbooks/pos-payment-error.md",
+          "system-specs/foodtech-pos.md",
+          "sop/escalation-procedure.md"
+        ],
+        "subject": "PIN Pad unresponsive on Terminal 1 - unable to process card payments"
+      },
+      {
+        "id": "INC-00056",
+        "score": 22.93,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/kiosk-payment-reader.md",
+          "runbooks/pos-payment-error.md",
+          "faq/kiosks-faq.md",
+          "system-specs/frostypro-soft-serve.md"
+        ],
+        "subject": "Payment reader SSM-0094-01 not responding to card taps"
+      },
+      {
+        "id": "INC-00060",
+        "score": 18.06,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-screen-frozen.md",
+          "system-specs/orbitpos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS terminal T1 screen frozen - unable to process orders"
+      }
+    ],
+    "boosted_docs": [
+      "faq/kiosks-faq.md",
+      "faq/pos-faq.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/pos-screen-frozen.md",
+      "sop/escalation-procedure.md",
+      "system-specs/foodtech-pos.md",
+      "system-specs/frostypro-soft-serve.md",
+      "system-specs/orbitpos.md"
+    ],
+    "retrieved": [
+      {
+        "id": "runbooks/pos-pin-pad.md#3",
+        "score": 62.7
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#1",
+        "score": 58.97
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#7",
+        "score": 41.31
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#16",
+        "score": 39.7
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#19",
+        "score": 35.7
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#4",
+        "score": 35.06
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#22",
+        "score": 33.58
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#23",
+        "score": 32.85
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#2",
+        "score": 32.8
+      },
+      {
+        "id": "runbooks/pos-pin-pad.md#12",
+        "score": 32.64
+      }
+    ],
+    "retrieved_docs": [
+      "runbooks/pos-pin-pad.md"
+    ],
+    "routing": {
+      "routing": "l1_guided",
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "confidence": 0.6,
+      "source": "rules",
+      "signals": [],
+      "case_votes": {
+        "l2_escalation": 1,
+        "l1_guided": 2
+      },
+      "evidence": "TICKET:\nSubject: PIN pad not responding on Terminal 1\nDescription: PIN pad on main counter terminal stopped accepting input this morning. Card transactions are pending. Customer queue building up. Needs urgent attention.\nPriority: P3\nL1 history notes: 0\nPrior L1 notes: []\nEscalation flag: False\n\nWARNINGS: ['Asset warranty expired on 2024-08-03.']\n\nTOP RUNBOOK SECTIONS:\n[runbooks/pos-pin-pad.md#3]\n- PIN pad screen is completely blank or unresponsive to touch\n- PIN pad does not accept card input or shows \"Device Not Ready\" message\n- PIN pad displays \"Connection Error,\" \"Device Offline,\" or error code E001/E002/E003\n- FoodTech POS displays \"PIN Pad Unavailable\" or \"No Payment Device Detected\"\n- PIN pad is physically powered on but unresponsive to any buttons or prompts\n- Payment transactions fail with message \"Terminal not responding\"\n- PIN pad appears in Device Manager with yellow exclamation mark or question mark\n- Intermittent connectivity (device works occasionally, then disconnects)\n\n[runbooks/pos-pin-pad.md#1]\nThe PIN pad (Ingenico Move 5000 or Verifone Vx820) is unresponsive to customer card transactions, displaying a blank screen, refusing input, showing connection errors, or not being recognized by the FoodTech POS system. This runbook provides L1 agents with diagnostic and resolution steps to restore payment processing functionality.\n\n[runbooks/pos-pin-pad.md#7]\n1. On the POS terminal, open **FoodTech POS application**\n2. Navigate to: **Settings** → **System Diagnostics** → **Device Status**\n3. Look for the PIN Pad entry and note the exact status and any error code displayed\n   - **E001**: Device not detected (USB/Serial not recognized)\n   - **E002**: Device detected but not responding\n   - **E003**: Driver missing or outdated\n4. Document the error code verbatim for escalation if needed\n\nSIMILAR SOLVED CASES:\nCASE 1 (POS / PIN Pad, similarity 40.3)\n  Problem: PIN Pad unresponsive on Terminal 1 - unable to process card payments - The PIN pad attached to POS terminal 1 at Navrangpura store is not responding to customer inputs. When customers attempt to enter their PIN for card transactions, the device shows no response and the payment cannot be completed. The terminal itself is functioning normally and transactions are being \n  L1 notes before escalation: 0\n  Routed to: l2_escalation (reason: Hardware malfunction of PIN pad device affecting payment processing capability. The device is unresponsive with blank display and non-functional buttons, indicating potential hardware failure requiring technical intervention or device replacement. This is already flagged as escalation_flag: true.)\n  What fixed it / why it moved on: Agent should consult runbooks/pos-pin-pad.md for troubleshooting steps (power cycle, connection verification, driver checks). If hardware diagnostics confirm device failure or basic troubleshooting fails, escalate to L2 technical team for hardware repair/replacement and provide store with alternative payment processing method (manual card processing or backup terminal) to minimize downtime.\n  Runbooks used: runbooks/pos-pin-pad.md, runbooks/pos-payment-error.md, system-specs/foodtech-pos.md, sop/escalation-procedure.md\n\nCASE 2 (Kiosks / Payment Reader, similarity 22.9)\n  Problem: Payment reader SSM-0094-01 not responding to card taps - Self-service kiosk payment reader stopped accepting card payments this morning. Screen shows 'Reader Error' message. Customers unable to complete transactions. Need urgent fix.\n  L1 notes before escalation: 0\n  Routed to: l1_guided (reason: Payment reader hardware failure with 'Reader Error' message requires L2 technical intervention after basic troubleshooting; escalation_flag is set to true indicating priority issue affecting customer transactions)\n  What fixed it / why it moved on: Agent should retrieve the kiosk-payment-reader runbook to guide through basic troubleshooting steps (power cycle, connection checks, error log review). If error persists after L1 steps, escalate to L2 with asset details (SSM-0094-01, FrostyPro 800 v1.8) and 'Reader Error' message information for potential hardware replacement or repair.\n  Runbooks used: runbooks/kiosk-payment-reader.md, runbooks/pos-payment-error.md, faq/kiosks-faq.md, system-specs/frostypro-soft-serve.md\n\nCASE 3 (POS / Screen Frozen, similarity 18.1)\n  Problem: POS terminal T1 screen frozen - unable to process orders - The POS terminal at counter 1 (POS-0071-T1) has become unresponsive. The screen is displaying the last order entry screen but is not accepting any keyboard or touch input. The terminal was operational this morning but froze approximately 15 minutes ago during peak breakfast service. A soft reboot wa\n  L1 notes before escalation: 0\n  Routed to: l1_guided\n  What fixed it / why it moved on: Follow the pos-screen-frozen runbook which should include: (1) verify power state and attempt hard reboot by disconnecting power for 30 seconds, (2) check for stuck processes in OrbitPOS v2.0 and force-quit if needed, (3) restart the POS application, and (4) verify the terminal is accepting input and can process test transactions. If these steps fail, escalate to L2.\n  Runbooks used: runbooks/pos-screen-frozen.md, system-specs/orbitpos.md, faq/pos-faq.md\n\nRULE-BASED SUGGESTION: l1_guided (Known issue type with no sign that L1 steps were exhausted.)"
+    },
+    "guidance": {
+      "steps": [
+        {
+          "text": "On the POS terminal, open FoodTech POS application",
+          "source": "runbooks/pos-pin-pad.md#7"
+        },
+        {
+          "text": "Navigate to: Settings → System Diagnostics → Device Status",
+          "source": "runbooks/pos-pin-pad.md#7"
+        },
+        {
+          "text": "Look for the PIN Pad entry and note the exact status and any error code displayed",
+          "source": "runbooks/pos-pin-pad.md#7"
+        },
+        {
+          "text": "E001: Device not detected (USB/Serial not recognized)",
+          "source": "runbooks/pos-pin-pad.md#7"
+        },
+        {
+          "text": "E002: Device detected but not responding",
+          "source": "runbooks/pos-pin-pad.md#7"
+        },
+        {
+          "text": "E003: Driver missing or outdated",
+          "source": "runbooks/pos-pin-pad.md#7"
+        }
+      ],
+      "source": "offline",
+      "summary_for_store": "We found a runbook for this issue. Please follow the steps below and tell us the result.",
+      "confirm_question": "Does the problem still happen after these steps?"
+    },
+    "summary": "Ticket INC-00004 | P3 | PIN pad not responding on Terminal 1\nRouting: l1_guided - Known issue type with no sign that L1 steps were exhausted.\nSLA: first response 60 min, resolve 480 min, escalate to L2 after 180 min\nWarning: Asset warranty expired on 2024-08-03.\nKnown bug for this version: Rare PIN pad timeout on dual-boot hardware (Yes — disable dual-boot mode)\n\nWe found a runbook for this issue. Please follow the steps below and tell us the result.\n  1. On the POS terminal, open FoodTech POS application  [runbooks/pos-pin-pad.md#7]\n  2. Navigate to: Settings → System Diagnostics → Device Status  [runbooks/pos-pin-pad.md#7]\n  3. Look for the PIN Pad entry and note the exact status and any error code displayed  [runbooks/pos-pin-pad.md#7]\n  4. E001: Device not detected (USB/Serial not recognized)  [runbooks/pos-pin-pad.md#7]\n  5. E002: Device detected but not responding  [runbooks/pos-pin-pad.md#7]\n  6. E003: Driver missing or outdated  [runbooks/pos-pin-pad.md#7]\nDoes the problem still happen after these steps?",
+    "action_results": [
+      {
+        "status": "done",
+        "action": "post_comment"
+      }
+    ]
+  }
+}

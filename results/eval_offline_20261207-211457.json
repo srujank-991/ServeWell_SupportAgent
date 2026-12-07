@@ -1,0 +1,3360 @@
+{
+  "run_at": "2026-12-07T21:14:57",
+  "mode": "OFFLINE",
+  "model": null,
+  "settings": {
+    "folder": "train",
+    "labels": "train_labels.json",
+    "all_categories": false,
+    "limit": 0
+  },
+  "metrics": {
+    "tickets": 80,
+    "routing_accuracy": 0.9375,
+    "l2_precision": 1.0,
+    "l2_recall": 0.878,
+    "retrieval_recall_at_10": 0.5262,
+    "retrieval_top1_doc_hit": 0.8125,
+    "grounding_pass_l1": 1.0
+  },
+  "counts": {
+    "n": 80,
+    "correct": 75,
+    "tp": 36,
+    "fp": 0,
+    "fn": 5,
+    "rec_hit": 191,
+    "rec_tot": 363,
+    "top1": 65,
+    "l1": 44,
+    "grounded": 44
+  },
+  "by_chaos_type": {
+    "none": {
+      "correct": 75,
+      "total": 80
+    }
+  },
+  "routing_errors": [
+    {
+      "ticket_id": "INC-00175",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "subject": "Payment gateway timeout errors on Terminal 1 durin"
+    },
+    {
+      "ticket_id": "INC-00229",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "subject": "PIN Pad unresponsive on Terminal 1 - unable to pro"
+    },
+    {
+      "ticket_id": "INC-00245",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "subject": "POS terminal losing network connection intermitten"
+    },
+    {
+      "ticket_id": "INC-00282",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "subject": "POS Terminal T1 fails to boot – stuck on splash sc"
+    },
+    {
+      "ticket_id": "INC-00305",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "subject": "Receipt printer outputting blank pages at Wakad lo"
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "INC-00001",
+      "category": "POS",
+      "subject": "Loyalty points not syncing to customer accounts on Terminal 2",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/kiosk-payment-reader.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/pos-screen-frozen.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 34.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00004",
+      "category": "POS",
+      "subject": "PIN pad not responding on Terminal 1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-pin-pad.md",
+        "runbooks/pos-payment-error.md",
+        "faq/pos-faq.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-pin-pad.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 62.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00007",
+      "category": "POS",
+      "subject": "Loyalty program points not syncing to customer accounts at FC Road",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/network-guest-wifi.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 44.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00008",
+      "category": "POS",
+      "subject": "Barcode scanner T1 not reading codes at checkout",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-scanner.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-scanner.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 52.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00015",
+      "category": "POS",
+      "subject": "Receipt printer not printing orders",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 42.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00016",
+      "category": "Printers",
+      "subject": "StarMC Print v2 Printer (PRN-0120-P1) Showing Offline Status at Ameerpet",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/star-printer.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 101.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00018",
+      "category": "POS",
+      "subject": "POS Terminal T1 intermittent network disconnections during peak service hours",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/foodtech-pos.md",
+        "system-specs/netlink-router.md",
+        "faq/network-faq.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/foodtech-pos.md",
+        "system-specs/orbitpos.md",
+        "sop/escalation-procedure.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-software-update.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 88.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00019",
+      "category": "POS",
+      "subject": "POS Terminal T1 experiencing severe lag during peak lunch service",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "system-specs/orbitpos.md",
+        "runbooks/pos-software-update.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 94.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00024",
+      "category": "POS",
+      "subject": "POS Terminal T1 - End-of-Day Settlement Timeout Error",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md",
+        "system-specs/orbitpos.md",
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 80.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00029",
+      "category": "Printers",
+      "subject": "Epson TM-T88VI receipt printer not detected on POS system",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 84.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00030",
+      "category": "POS",
+      "subject": "EOD settlement failing on terminal T1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-slow-performance.md",
+        "sop/shift-end-checklist.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 75.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00031",
+      "category": "Printers",
+      "subject": "Kitchen receipt printer not responding",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/star-printer.md",
+        "runbooks/printer-wrong-output.md",
+        "runbooks/printer-paper-jam.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 58.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00041",
+      "category": "Printers",
+      "subject": "StarMC Print v2 driver requires reinstallation - receipt printer unresponsive",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 117.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00057",
+      "category": "POS",
+      "subject": "Loyalty program points not syncing to customer account on POS terminal T1",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "system-specs/orbitpos.md",
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-startup-failure.md",
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/pos-scanner.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 78.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00058",
+      "category": "Printers",
+      "subject": "Paper jam in PRN-0098-P1 affecting receipt printing",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-paper-jam.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-paper-jam.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "runbooks/printer-wrong-output.md",
+        "faq/printers-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 76.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00060",
+      "category": "POS",
+      "subject": "POS terminal T1 screen frozen - unable to process orders",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/orbitpos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md",
+        "faq/pos-faq.md",
+        "runbooks/pos-software-update.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 52.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00063",
+      "category": "POS",
+      "subject": "POS terminal losing network connectivity intermittently",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-slow-performance.md",
+        "faq/network-faq.md",
+        "system-specs/netlink-router.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "faq/pos-faq.md",
+        "runbooks/pos-pin-pad.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-startup-failure.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 44.4)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00064",
+      "category": "POS",
+      "subject": "Receipt printer not printing orders at POS terminal T1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-paper-jam.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 67.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00068",
+      "category": "Printers",
+      "subject": "Receipt printer offline at Bhandup store",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 37.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00070",
+      "category": "Printers",
+      "subject": "Receipt printer PRN-0099-P1 printing compressed/distorted format since morning",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 104.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00071",
+      "category": "Printers",
+      "subject": "StarMC Print v2 printer (PRN-0057-P1) not detected on network at Rohini location",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/network-devices-not-connecting.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/star-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 119.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00073",
+      "category": "POS",
+      "subject": "Receipt printer offline - POS terminal T1 unable to communicate with printer",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-pin-pad.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 82.4)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00082",
+      "category": "POS",
+      "subject": "POS Terminal T1 fails to boot - stuck on splash screen with error code 0x8004",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-startup-failure.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-end-of-day.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 108.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00083",
+      "category": "POS",
+      "subject": "POS Terminal T2 fails to boot - stuck on splash screen",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-startup-failure.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 54.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00085",
+      "category": "POS",
+      "subject": "POS Terminal T1 Screen Frozen — Unable to Process Orders",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 89.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00087",
+      "category": "POS",
+      "subject": "POS Terminal T1 screen unresponsive—frozen on order confirmation page",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-scanner.md",
+        "runbooks/kiosk-frozen.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 83.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00090",
+      "category": "POS",
+      "subject": "Receipt printer not printing orders at Terminal 1",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 history notes say the issue was escalated or not resolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-paper-jam.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/orbitpos.md",
+        "system-specs/epson-printer.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 53.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00095",
+      "category": "POS",
+      "subject": "End-of-Day Settlement Hanging at 87% Completion on POS Terminal 1",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "sop/shift-end-checklist.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-software-update.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 123.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00097",
+      "category": "POS",
+      "subject": "POS terminal T1 running very slow during peak hours",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/orbitpos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "faq/pos-faq.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 42.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00098",
+      "category": "POS",
+      "subject": "POS-0007-T2 touchscreen unresponsive and frozen since 21:30 IST",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-software-update.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 85.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00102",
+      "category": "Printers",
+      "subject": "Paper jam in receipt printer PRN-0117-P1 blocking orders",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-paper-jam.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-paper-jam.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md",
+        "runbooks/printer-wrong-output.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 67.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00107",
+      "category": "POS",
+      "subject": "POS terminal losing network connectivity intermittently",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "faq/network-faq.md",
+        "system-specs/netlink-router.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 25.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00114",
+      "category": "Printers",
+      "subject": "Paper jam in receipt printer PRN-0010-P1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-paper-jam.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-paper-jam.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 76.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00116",
+      "category": "POS",
+      "subject": "Cash drawer not responding on Terminal 1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-cash-drawer.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/orbitpos.md",
+        "runbooks/pos-cash-drawer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 44.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00119",
+      "category": "POS",
+      "subject": "Loyalty points not syncing to customer accounts",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/pos-pin-pad.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 26.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00120",
+      "category": "POS",
+      "subject": "Payment processing timeout on Terminal 1 - multiple failed card transactions",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-payment-error.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-payment-error.md",
+        "system-specs/orbitpos.md",
+        "runbooks/pos-end-of-day.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 104.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00121",
+      "category": "POS",
+      "subject": "POS terminal losing network connection intermittently",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-router-offline.md",
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "faq/network-faq.md",
+        "system-specs/netlink-router.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-end-of-day.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 33.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00125",
+      "category": "POS",
+      "subject": "Loyalty points not syncing to customer accounts at Jayanagar",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-pin-pad.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/kiosk-payment-reader.md",
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-startup-failure.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 32.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00128",
+      "category": "POS",
+      "subject": "Barcode scanner POS-0119-T1 not reading product codes — affecting checkout operations",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-scanner.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-scanner.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 120.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00129",
+      "category": "POS",
+      "subject": "POS Terminal T1 screen frozen - customer orders blocked",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-software-update.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 60.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00133",
+      "category": "Printers",
+      "subject": "Kitchen receipt printer PRN-0087-P1 not detected by StarMC Print system",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/star-printer.md",
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 158.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00140",
+      "category": "POS",
+      "subject": "Payment transaction failing on POS terminal T1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-payment-error.md",
+        "runbooks/network-slow.md",
+        "runbooks/network-devices-not-connecting.md",
+        "faq/pos-faq.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-pin-pad.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 57.4)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00145",
+      "category": "Printers",
+      "subject": "Receipt printer PRN-0007-P1 printing garbled/corrupted characters on all orders",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-wrong-output.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 152.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00147",
+      "category": "Printers",
+      "subject": "Epson TM-T88VI receipt printer not detected on POS system",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 81.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00154",
+      "category": "Printers",
+      "subject": "Epson TM-T88VI receipt printer not detected by POS system at Nungambakkam store",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 109.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00162",
+      "category": "POS",
+      "subject": "Receipt printer offline on terminal 1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 38.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00175",
+      "category": "POS",
+      "subject": "Payment gateway timeout errors on Terminal 1 during peak hours",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "correct": false,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-payment-error.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-slow-performance.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 78.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00181",
+      "category": "POS",
+      "subject": "End-of-day settlement failing on Terminal 1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-slow-performance.md",
+        "faq/pos-faq.md",
+        "system-specs/orbitpos.md",
+        "sop/shift-end-checklist.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-end-of-day.md",
+        "system-specs/orbitpos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 55.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00183",
+      "category": "POS",
+      "subject": "Receipt printer offline – Terminal 1 not printing orders since morning",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/pos-scanner.md",
+        "runbooks/printer-driver-reinstall.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 77.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00191",
+      "category": "POS",
+      "subject": "POS Terminal T1 fails to boot - stuck on splash screen",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 51.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00197",
+      "category": "Printers",
+      "subject": "Receipt printer outputting garbled text and misaligned formatting",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "system-specs/star-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 150.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00202",
+      "category": "POS",
+      "subject": "POS Terminal T1 losing network connection intermittently",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-slow-performance.md",
+        "faq/network-faq.md",
+        "system-specs/foodtech-pos.md",
+        "system-specs/netlink-router.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-screen-frozen.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 28.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00204",
+      "category": "POS",
+      "subject": "POS Terminal T1 losing network intermittently during peak hours",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-slow-performance.md",
+        "faq/network-faq.md",
+        "system-specs/netlink-router.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/network-slow.md",
+        "faq/pos-faq.md",
+        "runbooks/pos-end-of-day.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 40.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00205",
+      "category": "POS",
+      "subject": "POS Terminal T1 experiencing significant lag during peak service hours",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/orbitpos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md",
+        "system-specs/orbitpos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 121.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00206",
+      "category": "Printers",
+      "subject": "Receipt printer outputting garbled/unreadable text at Rajajinagar store",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "faq/printers-faq.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 112.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00207",
+      "category": "POS",
+      "subject": "POS terminal T1 running very slow during peak hours",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "faq/pos-faq.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 49.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00210",
+      "category": "Printers",
+      "subject": "Receipt printer printing blank pages at Worli store",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-paper-jam.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 70.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00216",
+      "category": "POS",
+      "subject": "POS Terminal T1 running very slow during peak hours",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 52.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00221",
+      "category": "Printers",
+      "subject": "Receipt printer printing garbled text and wrong format",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "system-specs/star-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 90.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00223",
+      "category": "POS",
+      "subject": "POS Terminal T1 Cash Drawer Not Responding to Open/Close Commands",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-cash-drawer.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-cash-drawer.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-software-update.md",
+        "system-specs/orbitpos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 97.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00226",
+      "category": "Printers",
+      "subject": "Kitchen printer P2 printing garbled characters on receipts",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "system-specs/star-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 88.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00227",
+      "category": "Printers",
+      "subject": "Epson Receipt Printer PRN-0056-P1 Not Detected on Network",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/network-devices-not-connecting.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "faq/printers-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 63.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00229",
+      "category": "POS",
+      "subject": "PIN Pad unresponsive on Terminal 1 - unable to process card payments",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "correct": false,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-pin-pad.md",
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-pin-pad.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/kiosk-payment-reader.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 107.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00230",
+      "category": "Printers",
+      "subject": "Receipt printer outputting garbled/misaligned text",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "system-specs/star-printer.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 122.7)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00239",
+      "category": "POS",
+      "subject": "POS Terminal T1 intermittent network connectivity issues",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-slow-performance.md",
+        "system-specs/orbitpos.md",
+        "system-specs/netlink-router.md",
+        "faq/network-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-payment-error.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-end-of-day.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 42.4)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00240",
+      "category": "Printers",
+      "subject": "Receipt printer PRN-0078-P1 printing garbled/corrupted characters on all receipts",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 156.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00241",
+      "category": "POS",
+      "subject": "Cash drawer unit on Terminal 1 unresponsive - no solenoid activation or status feedback",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-cash-drawer.md",
+        "system-specs/orbitpos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-cash-drawer.md",
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-end-of-day.md",
+        "system-specs/orbitpos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 141.0)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00245",
+      "category": "POS",
+      "subject": "POS terminal losing network connection intermittently",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "correct": false,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-slow.md",
+        "runbooks/pos-slow-performance.md",
+        "system-specs/netlink-router.md",
+        "faq/network-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-slow-performance.md",
+        "runbooks/pos-end-of-day.md",
+        "faq/online-orders-faq.md",
+        "runbooks/pos-scanner.md",
+        "runbooks/pos-software-update.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 34.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00248",
+      "category": "Printers",
+      "subject": "Receipt printer printing blank pages",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-wrong-output.md",
+        "system-specs/epson-printer.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 55.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00277",
+      "category": "POS",
+      "subject": "FoodTech POS v4.2.2 software update stuck at 67% installation on Terminal 1",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-end-of-day.md",
+        "runbooks/pos-screen-frozen.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 121.2)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00278",
+      "category": "Printers",
+      "subject": "Epson TM-T88VI Receipt Printer Not Detected on POS Network",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 108.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00282",
+      "category": "POS",
+      "subject": "POS Terminal T1 fails to boot – stuck on splash screen",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "correct": false,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-startup-failure.md",
+        "system-specs/orbitpos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-screen-frozen.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 94.5)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00286",
+      "category": "POS",
+      "subject": "Loyalty program points not syncing to customer accounts",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "expected_docs": [
+        "runbooks/online-orders-sync-failure.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "system-specs/foodtech-pos.md",
+        "runbooks/pos-payment-error.md",
+        "runbooks/pos-printer-integration.md",
+        "sop/escalation-procedure.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 46.3)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00288",
+      "category": "Printers",
+      "subject": "Epson TM-T88VI Receipt Printer Not Detected on POS System",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "system-specs/star-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 91.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00290",
+      "category": "POS",
+      "subject": "POS terminal T1 losing network connection intermittently",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/network-devices-not-connecting.md",
+        "runbooks/network-router-offline.md",
+        "runbooks/network-slow.md",
+        "faq/network-faq.md",
+        "system-specs/netlink-router.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/foodtech-pos.md",
+        "faq/online-orders-faq.md",
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md",
+        "runbooks/pos-software-update.md",
+        "sop/escalation-procedure.md",
+        "runbooks/pos-payment-error.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 41.1)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00295",
+      "category": "POS",
+      "subject": "FoodTech POS v4.2.3 update stuck at 67% installation; terminal unresponsive",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-software-update.md",
+        "runbooks/pos-screen-frozen.md",
+        "sop/escalation-procedure.md",
+        "system-specs/foodtech-pos.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-software-update.md",
+        "faq/pos-faq.md",
+        "runbooks/pos-screen-frozen.md",
+        "runbooks/pos-startup-failure.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 97.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00305",
+      "category": "Printers",
+      "subject": "Receipt printer outputting blank pages at Wakad location",
+      "expected": "l2_escalation",
+      "got": "l1_guided",
+      "correct": false,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-wrong-output.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-wrong-output.md",
+        "system-specs/star-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "system-specs/epson-printer.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 82.6)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00308",
+      "category": "POS",
+      "subject": "POS terminal running slow during peak hours",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/pos-slow-performance.md",
+        "runbooks/network-slow.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/pos-slow-performance.md",
+        "system-specs/foodtech-pos.md",
+        "faq/pos-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 46.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00313",
+      "category": "Printers",
+      "subject": "Kitchen receipt printer PRN-0004-P1 not detected by StarMC Print system",
+      "expected": "l2_escalation",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "L1 already worked on this and it is still unresolved.",
+      "expected_docs": [
+        "runbooks/pos-printer-integration.md",
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/network-devices-not-connecting.md",
+        "system-specs/star-printer.md",
+        "faq/printers-faq.md",
+        "sop/escalation-procedure.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/printer-driver-reinstall.md",
+        "faq/printers-faq.md",
+        "system-specs/star-printer.md",
+        "runbooks/pos-printer-integration.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 106.8)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        }
+      ]
+    },
+    {
+      "ticket_id": "INC-00316",
+      "category": "Printers",
+      "subject": "Receipt printer PRN-0048-P1 not responding at counter 1",
+      "expected": "l1_guided",
+      "got": "l1_guided",
+      "correct": true,
+      "decided_by": "rules",
+      "confidence": 0.6,
+      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "expected_docs": [
+        "runbooks/printer-offline.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md",
+        "system-specs/epson-printer.md"
+      ],
+      "retrieved_docs": [
+        "runbooks/printer-driver-reinstall.md",
+        "runbooks/printer-offline.md",
+        "system-specs/epson-printer.md",
+        "runbooks/pos-printer-integration.md",
+        "faq/printers-faq.md"
+      ],
+      "checks": [
+        {
+          "name": "retrieval",
+          "passed": true,
+          "message": "Runbook match ok (score 72.9)."
+        },
+        {
+          "name": "confidence",
+          "passed": true,
+          "message": "Routing confidence ok."
+        },
+        {
+          "name": "grounding",
+          "passed": true,
+          "message": "All 6 steps cite a retrieved runbook section."
+        },
+        {
+          "name": "unsafe_content",
+          "passed": true,
+          "message": "No unsafe instructions."
+        }
+      ]
+    }
+  ]
+}
