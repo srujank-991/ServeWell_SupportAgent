@@ -1,0 +1,242 @@
+{
+  "run_at": "2026-12-11T11:03:29",
+  "mode": "LLM",
+  "model": "claude-haiku-5-5",
+  "auto_approve": false,
+  "ticket": {
+    "ticket_id": "INC-00030",
+    "store_id": "SW-0056",
+    "store_name": "ServeWell - Kadugodi",
+    "submitted_by": "Ajay Banerjee",
+    "contact_phone": "+91-84299-89457",
+    "date_opened": "2026-01-24T07:07:00+05:30",
+    "priority": "P3",
+    "category": "POS",
+    "subcategory": "End-of-Day",
+    "subject": "EOD settlement failing on terminal T1",
+    "description": "POS terminal T1 won't complete end-of-day settlement. System hangs at cash reconciliation step. Unable to close shift. Need urgent fix before next service.",
+    "asset_id": "POS-0056-T1",
+    "system_version": "FoodTech POS v4.2.3",
+    "tags": [
+      "pos",
+      "end-of-day"
+    ],
+    "escalation_flag": false,
+    "related_tickets": [],
+    "ticket_history": [],
+    "resolution_notes": "Cleared transaction cache and restarted POS terminal. EOD settlement completed successfully on retry.",
+    "status": "Closed"
+  },
+  "result": {
+    "ticket_id": "INC-00030",
+    "checks": [
+      {
+        "name": "retrieval",
+        "passed": true,
+        "message": "Runbook match ok (score 75.0)."
+      },
+      {
+        "name": "confidence",
+        "passed": true,
+        "message": "Routing confidence ok."
+      },
+      {
+        "name": "grounding",
+        "passed": true,
+        "message": "All 6 steps cite a retrieved runbook section."
+      },
+      {
+        "name": "unsafe_content",
+        "passed": true,
+        "message": "No unsafe instructions."
+      }
+    ],
+    "enriched": {
+      "warnings": [
+        "Asset warranty expired on 2025-09-16."
+      ],
+      "asset_found": true,
+      "asset": {
+        "asset_id": "POS-0056-T1",
+        "store_id": "SW-0056",
+        "asset_type": "POS Terminal",
+        "make": "FoodTech POS",
+        "model": "FoodTech POS Terminal 1",
+        "system_version": "FoodTech POS v4.2.3",
+        "serial_number": "FT943776",
+        "install_date": "2022-09-16",
+        "last_service_date": "2023-05-06",
+        "warranty_expiry": "2025-09-16"
+      },
+      "store": {
+        "store_id": "SW-0056",
+        "store_name": "ServeWell - Kadugodi",
+        "city": "Bengaluru",
+        "neighborhood": "Kadugodi",
+        "store_type": "franchise",
+        "region_manager": "Kavitha Trivedi",
+        "support_phone": "+91-71180-58393"
+      },
+      "sla": {
+        "priority": "P3",
+        "category": "POS",
+        "first_response_minutes": "60",
+        "resolution_target_minutes": "480",
+        "escalation_to_l2_minutes": "180"
+      },
+      "known_bugs": [
+        "Rare PIN pad timeout on dual-boot hardware (Yes — disable dual-boot mode)"
+      ],
+      "history_count": 0,
+      "description_length": 155
+    },
+    "similar_cases": [
+      {
+        "id": "INC-00181",
+        "score": 49.72,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-end-of-day.md",
+          "runbooks/pos-payment-error.md",
+          "runbooks/pos-slow-performance.md",
+          "faq/pos-faq.md",
+          "system-specs/orbitpos.md",
+          "sop/shift-end-checklist.md"
+        ],
+        "subject": "End-of-day settlement failing on Terminal 1"
+      },
+      {
+        "id": "INC-00095",
+        "score": 48.58,
+        "routing": "l2_escalation",
+        "docs": [
+          "runbooks/pos-end-of-day.md",
+          "runbooks/pos-screen-frozen.md",
+          "system-specs/foodtech-pos.md",
+          "sop/shift-end-checklist.md"
+        ],
+        "subject": "End-of-Day Settlement Hanging at 87% Completion on POS Terminal 1"
+      },
+      {
+        "id": "INC-00024",
+        "score": 37.62,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-end-of-day.md",
+          "runbooks/network-slow.md",
+          "runbooks/pos-payment-error.md",
+          "system-specs/foodtech-pos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS Terminal T1 - End-of-Day Settlement Timeout Error"
+      }
+    ],
+    "boosted_docs": [
+      "faq/pos-faq.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-slow-performance.md",
+      "sop/shift-end-checklist.md",
+      "system-specs/foodtech-pos.md",
+      "system-specs/orbitpos.md"
+    ],
+    "retrieved": [
+      {
+        "id": "runbooks/pos-end-of-day.md#1",
+        "score": 74.95
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#3",
+        "score": 62.61
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#16",
+        "score": 54.78
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#7",
+        "score": 54.51
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#13",
+        "score": 52.62
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#14",
+        "score": 47.26
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#12",
+        "score": 47.02
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#8",
+        "score": 44.6
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#20",
+        "score": 44.59
+      },
+      {
+        "id": "runbooks/pos-end-of-day.md#18",
+        "score": 39.61
+      }
+    ],
+    "retrieved_docs": [
+      "runbooks/pos-end-of-day.md"
+    ],
+    "routing": {
+      "routing": "l1_guided",
+      "reason": "The ticket describes a known EOD settlement hang at cash reconciliation with no prior L1 attempts recorded and no escalation flag, so the runbook's diagnostic steps can be followed first. The expired warranty does not change the route since L1 guidance is software-level, though it may matter later for any hardware action.",
+      "confidence": 0.85,
+      "source": "llm",
+      "signals": [],
+      "case_votes": {
+        "l1_guided": 2,
+        "l2_escalation": 1
+      },
+      "evidence": "TICKET:\nSubject: EOD settlement failing on terminal T1\nDescription: POS terminal T1 won't complete end-of-day settlement. System hangs at cash reconciliation step. Unable to close shift. Need urgent fix before next service.\nPriority: P3\nL1 history notes: 0\nPrior L1 notes: []\nEscalation flag: False\n\nWARNINGS: ['Asset warranty expired on 2025-09-16.']\n\nTOP RUNBOOK SECTIONS:\n[runbooks/pos-end-of-day.md#1]\nEnd-of-Day (EOD) settlement is the critical process that closes the daily transaction batch, reconciles cash/card totals, and prepares financial data for accounting. When settlement fails, hangs, or completes partially, daily sales cannot be finalized and financial reporting is blocked. This runbook provides L1 diagnostic and resolution procedures for FoodTech POS v4.2.x and v5.1.x settlement failures.\n\n[runbooks/pos-end-of-day.md#3]\n- Settlement process initiates but does not complete\n- \"Batch Close Timeout\" error message displayed\n- Settlement hangs at 50%, 75%, or 90% completion\n- Partial settlement message appears; some payment types show $0 totals\n- \"Cannot Connect to Settlement Server\" error\n- EOD report shows missing or incomplete transaction records\n- Settlement button remains greyed out after multiple attempts\n- System clock displays incorrect date/time during settlement\n\n---\n\n[runbooks/pos-end-of-day.md#16]\n1. **Only if Steps 1–4 have failed.**\n2. On the POS terminal, from **Manager Login**, go to **Settings** → **Advanced** → **Settlement Recovery**\n3. Tap **View Incomplete Batches**\n4. If a partial settlement is shown with a date from today, tap **Retry Settlement** next to it\n5. The system will attempt to complete only the remaining transactions\n6. Observe for 10 minutes\n7. **If successful, the incomplete batch will be marked \"Complete.\"** Document as \"Partial settlement recovery succeeded.\"\n\n---\n\nSIMILAR SOLVED CASES:\nCASE 1 (POS / End-of-Day, similarity 49.7)\n  Problem: End-of-day settlement failing on Terminal 1 - EOD settlement process hanging on POS-0090-T1. Getting error when trying to finalize today's transactions. Unable to close register.\n  L1 notes before escalation: 0\n  Routed to: l1_guided (reason: Ticket already marked with escalation_flag=true. EOD settlement failures that prevent register closure are critical business impact issues requiring L2 investigation after L1 troubleshooting.)\n  What fixed it / why it moved on: Agent should retrieve the pos-end-of-day.md runbook and guide the user through troubleshooting steps such as checking network connectivity, verifying payment processor connection, reviewing transaction logs for errors, and attempting a soft restart of the terminal. If these steps fail, escalate to L2 with detailed error logs and transaction history.\n  Runbooks used: runbooks/pos-end-of-day.md, runbooks/pos-payment-error.md, runbooks/pos-slow-performance.md, faq/pos-faq.md, system-specs/orbitpos.md, sop/shift-end-checklist.md\n\nCASE 2 (POS / End-of-Day, similarity 48.6)\n  Problem: End-of-Day Settlement Hanging at 87% Completion on POS Terminal 1 - End-of-Day settlement process initiated at 16:15 IST on POS Terminal 1 (asset ID POS-0084-T1) has stalled and is not progressing beyond 87% completion. The settlement dialog displays \"Processing transaction reconciliation\" but has remained frozen for approximately 17 minutes without advancing or sho\n  L1 notes before escalation: 2\n  Routed to: l2_escalation (reason: End-of-Day settlement process hanging at 87% with unresponsive terminal after power cycle and basic troubleshooting. Issue persists despite verified network connectivity and normal operation of other POS functions. Requires L2 technical investigation of settlement database, transaction reconciliation process, or terminal-specific application state. Business impact is high (store cannot close registers or reconcile sales). L1 has exhausted standard troubleshooting steps.)\n  What fixed it / why it moved on: L2 should investigate the settlement database state and transaction reconciliation logs on POS-0084-T1, check for incomplete or corrupted settlement records from the hung process, and determine if manual database cleanup or forced settlement completion is needed. Simultaneously, attempt settlement on backup terminal POS-0084-T2 to confirm data vs. hardware isolation. If backup terminal succeeds, perform hardware diagnostics on T1; if backup fails, escalate to POS software support for application-level debugging.\n  Runbooks used: runbooks/pos-end-of-day.md, runbooks/pos-screen-frozen.md, system-specs/foodtech-pos.md, sop/shift-end-checklist.md\n\nCASE 3 (POS / End-of-Day, similarity 37.6)\n  Problem: POS Terminal T1 - End-of-Day Settlement Timeout Error - Store manager reports that POS Terminal T1 is unable to complete end-of-day settlement. The terminal displays a timeout error message when attempting to reconcile cash and card transactions from today's trading session. Manager has already confirmed that all transactions were processed successfully \n  L1 notes before escalation: 1\n  Routed to: l1_guided\n  What fixed it / why it moved on: Agent should retrieve the pos-end-of-day runbook and guide the store manager through systematic troubleshooting: verify network connectivity and latency (timeout errors often indicate network issues), clear the POS cache, check backend settlement service status, and attempt settlement during off-peak hours. If these steps fail, escalate to L2 for backend service investigation or database connectivity issues.\n  Runbooks used: runbooks/pos-end-of-day.md, runbooks/network-slow.md, runbooks/pos-payment-error.md, system-specs/foodtech-pos.md, faq/pos-faq.md\n\nRULE-BASED SUGGESTION: l1_guided (Known issue type with no sign that L1 steps were exhausted.)",
+      "rule_suggestion": "l1_guided"
+    },
+    "guidance": {
+      "steps": [
+        {
+          "text": "On the Back-Office workstation, go to Settings, then Services. Find Settlement Service in the list and click Restart Service. Wait 30 seconds until the status shows Running.",
+          "source": "runbooks/pos-end-of-day.md#13"
+        },
+        {
+          "text": "Return to terminal T1. Tap Manager Login, then go to Reports, then Daily Settlement, then Begin EOD Settlement. Watch the process for 5 minutes.",
+          "source": "runbooks/pos-end-of-day.md#13"
+        },
+        {
+          "text": "If settlement still hangs, on the Back-Office workstation open Task Manager (Windows) or Activity Monitor (Mac). Look for FoodTechPOS.exe or FoodTech, and SettlementService.exe. Do not force-close them yet. Note what you see.",
+          "source": "runbooks/pos-end-of-day.md#12"
+        },
+        {
+          "text": "Only if the restart did not work: on the Back-Office workstation, go to the Temp folder (C:\\ProgramData\\FoodTech\\Temp\\ on Windows, or /Library/Application Support/FoodTech/Temp/ on Mac). Delete files named settlement_*.tmp and batch_lock.*. Do not delete any .log files. Then restart the Settlement Service again and retry settlement on terminal T1.",
+          "source": "runbooks/pos-end-of-day.md#14"
+        },
+        {
+          "text": "Only if the steps above failed: from Manager Login on terminal T1, go to Settings, then Advanced, then Settlement Recovery. Tap View Incomplete Batches. If a partial settlement from today is shown, tap Retry Settlement next to it and observe for 10 minutes.",
+          "source": "runbooks/pos-end-of-day.md#16"
+        },
+        {
+          "text": "Ask IT to check whether terminal T1 uses dual-boot hardware. This version has a known bug where the PIN pad can time out on dual-boot hardware. IT should disable dual-boot mode. Do not change boot settings yourself.",
+          "source": "system-specs/version-matrix.csv#FoodTech-POS-v4.2.3"
+        }
+      ],
+      "summary_for_store": "Terminal T1 is stuck at the cash reconciliation step of end-of-day settlement. Start by restarting the Settlement Service on the Back-Office workstation, then retry settlement on T1. If it still fails, follow the cleanup and recovery steps, and ask IT to check for the known dual-boot PIN pad bug.",
+      "confirm_question": "Does end-of-day settlement on T1 finish and show as Complete, with the shift closed successfully before the next service?",
+      "source": "llm"
+    },
+    "summary": "Ticket INC-00030 | P3 | EOD settlement failing on terminal T1\nRouting: l1_guided - The ticket describes a known EOD settlement hang at cash reconciliation with no prior L1 attempts recorded and no escalation flag, so the runbook's diagnostic steps can be followed first. The expired warranty does not change the route since L1 guidance is software-level, though it may matter later for any hardware action.\nSLA: first response 60 min, resolve 480 min, escalate to L2 after 180 min\nWarning: Asset warranty expired on 2025-09-16.\nKnown bug for this version: Rare PIN pad timeout on dual-boot hardware (Yes — disable dual-boot mode)\n\nTerminal T1 is stuck at the cash reconciliation step of end-of-day settlement. Start by restarting the Settlement Service on the Back-Office workstation, then retry settlement on T1. If it still fails, follow the cleanup and recovery steps, and ask IT to check for the known dual-boot PIN pad bug.\n  1. On the Back-Office workstation, go to Settings, then Services. Find Settlement Service in the list and click Restart Service. Wait 30 seconds until the status shows Running.  [runbooks/pos-end-of-day.md#13]\n  2. Return to terminal T1. Tap Manager Login, then go to Reports, then Daily Settlement, then Begin EOD Settlement. Watch the process for 5 minutes.  [runbooks/pos-end-of-day.md#13]\n  3. If settlement still hangs, on the Back-Office workstation open Task Manager (Windows) or Activity Monitor (Mac). Look for FoodTechPOS.exe or FoodTech, and SettlementService.exe. Do not force-close them yet. Note what you see.  [runbooks/pos-end-of-day.md#12]\n  4. Only if the restart did not work: on the Back-Office workstation, go to the Temp folder (C:\\ProgramData\\FoodTech\\Temp\\ on Windows, or /Library/Application Support/FoodTech/Temp/ on Mac). Delete files named settlement_*.tmp and batch_lock.*. Do not delete any .log files. Then restart the Settlement Service again and retry settlement on terminal T1.  [runbooks/pos-end-of-day.md#14]\n  5. Only if the steps above failed: from Manager Login on terminal T1, go to Settings, then Advanced, then Settlement Recovery. Tap View Incomplete Batches. If a partial settlement from today is shown, tap Retry Settlement next to it and observe for 10 minutes.  [runbooks/pos-end-of-day.md#16]\n  6. Ask IT to check whether terminal T1 uses dual-boot hardware. This version has a known bug where the PIN pad can time out on dual-boot hardware. IT should disable dual-boot mode. Do not change boot settings yourself.  [system-specs/version-matrix.csv#FoodTech-POS-v4.2.3]\nDoes end-of-day settlement on T1 finish and show as Complete, with the shift closed successfully before the next service?",
+    "action_results": [
+      {
+        "status": "done",
+        "action": "post_comment"
+      }
+    ]
+  }
+}

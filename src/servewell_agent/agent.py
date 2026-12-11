@@ -12,7 +12,7 @@ ticket -> enrich -> retrieve runbooks + retrieve similar solved cases
 from collections import Counter
 
 from servewell_agent.retrieval.case_memory import CaseMemory, format_cases
-from servewell_agent.config import TOP_K, GUIDANCE_MAX_TOKENS, MAX_CHUNKS_PER_DOC
+from servewell_agent.config import TOP_K, GUIDANCE_MAX_TOKENS, MAX_CHUNKS_PER_DOC, HUMAN_REVIEW_THRESHOLD
 from servewell_agent.pipeline.enrich import enrich_ticket
 from servewell_agent.pipeline.guardrails import check_retrieval, check_grounding, check_unsafe_content, check_confidence
 from servewell_agent.pipeline.guidance import SYSTEM_PROMPT as GUIDANCE_PROMPT, usable_chunks, offline_steps
@@ -29,13 +29,18 @@ HARD_SIGNALS = {"asset_not_found", "vague_description"}
 ROUTING_PROMPT = """You are an L1 IT support triage assistant for ServeWell, a restaurant chain.
 Decide how to route the incident using ONLY the evidence given.
 Routing options:
-- l1_guided: a runbook can solve it and L1 has not already tried those steps.
+- l1_guided: a runbook can solve it and L1 has not already tried those steps without success.
 - l2_escalation: L1 steps were already tried without success, or it needs backend/hardware/engineering access.
 - needs_clarification: the ticket is too vague, contradictory, or refers to an asset/system that does not exist.
 SIMILAR SOLVED CASES are precedent only. A ticket can look like a past case but differ in a way that
 changes the route (prior L1 attempts, a different system, a contradiction). Judge THIS ticket on its own facts.
 Answer with JSON only: {"routing": "...", "confidence": 0.0-1.0, "reason": "one or two sentences"}"""
 
+'''
+Read the prior L1 notes literally. A note saying the issue was "restored", "resolved" or "working"
+means L1's attempt WORKED, so do not escalate for it. Never call a fix temporary or recurring unless
+a note or the ticket text says so. The escalation flag alone is not proof that L1 failed.
+'''
 GUIDANCE_EXTRA = """
 6. SIMILAR SOLVED CASES are context for choosing which steps matter. Never copy a step from a case.
    Every step must still come from the RUNBOOK EXCERPTS and cite an excerpt id.
@@ -87,6 +92,9 @@ def write_guidance_with_cases(ticket, enriched, chunks, cases):
     answer = ask_json(GUIDANCE_PROMPT + GUIDANCE_EXTRA, prompt, max_tokens=GUIDANCE_MAX_TOKENS)
     if answer and answer.get("steps"):
         answer["source"] = "llm"
+        # The model sometimes leaves these out; make_summary needs both.
+        answer.setdefault("summary_for_store", "Please follow the steps below and tell us the result.")
+        answer.setdefault("confirm_question", "Does the problem still happen after these steps?")
         return answer
     return {"steps": offline_steps(chunks), "source": "offline",
             "summary_for_store": "We found a runbook for this issue. Please follow the steps below and tell us the result.",
@@ -98,7 +106,7 @@ class CaseAgent:
         self.kb, self.assets, self.stores, self.sla, self.vm = kb, assets, stores, sla, version_matrix
         self.auto_approve = auto_approve
         self.memory = memory or CaseMemory()
-
+   #This class runs one ticket through the whole pipeline, using runbooks and similar solved cases.
     def retrieve(self, ticket, enriched, cases, max_per_doc=None):
         """Top runbook sections for this ticket. Sections from docs that similar cases used are boosted,
         and at most `max_per_doc` sections come from any one doc (0 = no cap), so one long runbook
@@ -106,9 +114,14 @@ class CaseAgent:
         max_per_doc = MAX_CHUNKS_PER_DOC if max_per_doc is None else max_per_doc
         chunks = self.kb.search(build_query(ticket, enriched), category=ticket["category"], top_k=100000)
         boost_docs = {d for c in cases for d in c["docs"]}
+        #system = (ticket.get("system_version") or "").split(" ")[0].lower()   # e.g. "orbitpos"
         for c in chunks:
             if c["doc"] in boost_docs:
                 c["score"] = round(c["score"] * CASE_DOC_BOOST, 2)
+                """
+                if system and c["doc"] == "system-specs/%s.md" % system:
+                c["score"] = round(c["score"] * 1.5, 2)
+                """
         chunks.sort(key=lambda c: c["score"], reverse=True)
         picked, per_doc = [], Counter()
         for c in chunks:
@@ -184,17 +197,19 @@ class CaseAgent:
     def take_actions(self, ticket, routing, guidance, enriched, summary=None):
         tid, results = ticket["ticket_id"], []
         r = routing["routing"]
+        # Confident decisions run automatically; the rest wait for a human. --auto-approve skips all prompts.
+        auto = self.auto_approve or routing["confidence"] > HUMAN_REVIEW_THRESHOLD
         # What the human sees at the approval prompt: who decided, how sure, and the full summary.
         context = "Decided by: %s | confidence %.2f\n%s" % (routing["source"], routing["confidence"], summary or "")
         if r == "l1_guided":
             results.append(run_action("post_comment", tid, {"steps": [s["text"] for s in guidance["steps"]]},
-                                      self.auto_approve, context))
+                                      auto, context))
         elif r == "l2_escalation":
             payload = {"reason": routing["reason"], "asset": ticket.get("asset_id"), "sla": enriched["sla"],
                        "already_tried": [h["note"] for h in ticket.get("ticket_history", [])]}
-            results.append(run_action("escalate_to_l2", tid, payload, self.auto_approve, context))
+            results.append(run_action("escalate_to_l2", tid, payload, auto, context))
         else:
-            results.append(run_action("post_comment", tid, {"question": routing["reason"]}, self.auto_approve, context))
+            results.append(run_action("post_comment", tid, {"question": routing["reason"]}, auto, context))
         return results
 
     def make_summary(self, ticket, routing, guidance, enriched):

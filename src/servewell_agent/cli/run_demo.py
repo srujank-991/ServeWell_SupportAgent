@@ -3,13 +3,15 @@
   servewell-demo --file my_new_ticket.json --auto-approve
   servewell-demo --ticket INC-00162 --auto-approve --verbose   # also print prompts/evidence per stage
   servewell-demo --ticket INC-00162 --auto-approve --output my_run.json
-Every run is saved as a new JSON file (default: results/demo_<ticket>_<timestamp>.json).
+Every run is saved as a new JSON file (default: results/demo_<ticket>_<timestamp>.json),
+plus a .out file with the same name holding everything printed to the console.
 """
 import argparse
 import datetime
 import json
 import os
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 # Must be set before config is imported (config reads it once at import time).
@@ -21,6 +23,21 @@ from servewell_agent.data.loader import load_ticket, load_ticket_file, load_asse
 from servewell_agent.retrieval.knowledge_base import KnowledgeBase
 from servewell_agent.agent import CaseAgent
 from servewell_agent.llm import llm_available
+
+
+class Tee:
+    """Write everything printed to several streams (the console and the .out file)."""
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, text):
+        for s in self.streams:
+            s.write(text)
+        return len(text)
+
+    def flush(self):
+        for s in self.streams:
+            s.flush()
 
 
 def save_result(path, ticket, trace, llm_mode, auto_approve):
@@ -54,6 +71,17 @@ def main():
         p.error("give --ticket or --file")
 
     ticket = load_ticket_file(args.file) if args.file else load_ticket(args.ticket)
+    out = Path(args.output or ROOT / "results" / ("demo_%s_%s.json" % (
+        ticket["ticket_id"], datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))))
+    log_path = out.with_suffix(".out")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "w", encoding="utf-8") as log_file, redirect_stdout(Tee(sys.stdout, log_file)):
+        run(args, ticket, out)
+        print("Console output saved to:", log_path)
+
+
+def run(args, ticket, out):
+    """Process one ticket, print every stage and save the JSON result."""
     print("Mode:", "LLM (Claude)" if llm_available() else "OFFLINE (rules only, no API key)")
     print("\n=== INPUT TICKET (full JSON) ===")
     print(json.dumps(ticket, indent=2, ensure_ascii=False))
@@ -83,8 +111,6 @@ def main():
     print("\n=== SUMMARY ===")
     print(trace["summary"])
 
-    out = args.output or ROOT / "results" / ("demo_%s_%s.json" % (
-        ticket["ticket_id"], datetime.datetime.now().strftime("%Y%m%d-%H%M%S")))
     print("\nResults saved to:", save_result(out, ticket, trace, llm_available(), args.auto_approve))
 
 

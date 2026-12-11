@@ -30,10 +30,13 @@ MODEL = "claude-haiku-5-5"
 ROUTING_MAX_TOKENS = 300    # routing JSON {routing, confidence, reason}: measured 130-160 tokens
 GUIDANCE_MAX_TOKENS = 1536  # guidance JSON (steps + summary): measured 580-781 tokens; 300 truncated it
 
+# Actions with routing confidence at or below this need a human to approve them; above it they run automatically.
+HUMAN_REVIEW_THRESHOLD = 0.65
+
 # Retrieval settings
 TOP_K = 10                # chunks retrieved (guidance uses the best 5 step-chunks)
 MAX_CHUNKS_PER_DOC = 0    # max chunks from one doc in the top K (0 = no cap); value set after measuring
-MIN_RETRIEVAL_SCORE = 3.0 # below this the agent says "I don't have a runbook for this"
+MIN_RETRIEVAL_SCORE = 20.0 # below this the agent says "I don't have a runbook for this"
 CATEGORY_BOOST = 1.5      # chunks from the ticket's own category score higher
 
 # Pilot categories (ticket category -> kb file name prefixes that belong to it)

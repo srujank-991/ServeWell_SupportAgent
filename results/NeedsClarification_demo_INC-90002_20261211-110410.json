@@ -1,0 +1,184 @@
+{
+  "run_at": "2026-12-11T11:04:15",
+  "mode": "LLM",
+  "model": "claude-haiku-5-5",
+  "auto_approve": false,
+  "ticket": {
+    "ticket_id": "INC-90002",
+    "store_id": "SW-0001",
+    "store_name": "ServeWell - Banjara Hills",
+    "submitted_by": "Test Submitter",
+    "contact_phone": "+91-70000-00000",
+    "date_opened": "2026-12-07T13:20:00+05:30",
+    "priority": "P2",
+    "category": "Printers",
+    "subcategory": "Offline",
+    "subject": "Printer not working",
+    "description": "The printer is not working. Please help.",
+    "asset_id": "PRN-9999-P9",
+    "system_version": "EpsonTM-T88VI v1.12",
+    "tags": [
+      "printer"
+    ],
+    "escalation_flag": false,
+    "related_tickets": [],
+    "ticket_history": []
+  },
+  "result": {
+    "ticket_id": "INC-90002",
+    "checks": [
+      {
+        "name": "retrieval",
+        "passed": true,
+        "message": "Runbook match ok (score 40.6)."
+      },
+      {
+        "name": "confidence",
+        "passed": true,
+        "message": "Routing confidence ok."
+      }
+    ],
+    "enriched": {
+      "warnings": [
+        "Asset PRN-9999-P9 does not exist in the asset list."
+      ],
+      "asset_found": false,
+      "asset": null,
+      "store": {
+        "store_id": "SW-0001",
+        "store_name": "ServeWell - Banjara Hills",
+        "city": "Hyderabad",
+        "neighborhood": "Banjara Hills",
+        "store_type": "corporate",
+        "region_manager": "Lakshmi Krishnan",
+        "support_phone": "+91-74572-23434"
+      },
+      "sla": {
+        "priority": "P2",
+        "category": "Printers",
+        "first_response_minutes": "30",
+        "resolution_target_minutes": "240",
+        "escalation_to_l2_minutes": "90"
+      },
+      "known_bugs": [],
+      "history_count": 0,
+      "description_length": 40
+    },
+    "similar_cases": [
+      {
+        "id": "INC-00016",
+        "score": 10.84,
+        "routing": "l2_escalation",
+        "docs": [
+          "runbooks/printer-offline.md",
+          "runbooks/printer-driver-reinstall.md",
+          "runbooks/pos-printer-integration.md",
+          "system-specs/star-printer.md",
+          "faq/printers-faq.md"
+        ],
+        "subject": "StarMC Print v2 Printer (PRN-0120-P1) Showing Offline Status at Ameerpet"
+      },
+      {
+        "id": "INC-00068",
+        "score": 8.74,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/printer-offline.md",
+          "runbooks/pos-printer-integration.md",
+          "faq/printers-faq.md",
+          "system-specs/epson-printer.md"
+        ],
+        "subject": "Receipt printer offline at Bhandup store"
+      },
+      {
+        "id": "INC-00031",
+        "score": 8.55,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/printer-offline.md",
+          "runbooks/pos-printer-integration.md",
+          "faq/printers-faq.md",
+          "system-specs/star-printer.md"
+        ],
+        "subject": "Kitchen receipt printer not responding"
+      }
+    ],
+    "boosted_docs": [
+      "faq/printers-faq.md",
+      "runbooks/pos-printer-integration.md",
+      "runbooks/printer-driver-reinstall.md",
+      "runbooks/printer-offline.md",
+      "system-specs/epson-printer.md",
+      "system-specs/star-printer.md"
+    ],
+    "retrieved": [
+      {
+        "id": "runbooks/printer-driver-reinstall.md#12",
+        "score": 40.61
+      },
+      {
+        "id": "runbooks/printer-driver-reinstall.md#2",
+        "score": 38.1
+      },
+      {
+        "id": "runbooks/printer-driver-reinstall.md#1",
+        "score": 37.84
+      },
+      {
+        "id": "system-specs/epson-printer.md#0",
+        "score": 28.79
+      },
+      {
+        "id": "system-specs/epson-printer.md#2",
+        "score": 27.09
+      },
+      {
+        "id": "faq/printers-faq.md#4",
+        "score": 26.22
+      },
+      {
+        "id": "runbooks/pos-printer-integration.md#2",
+        "score": 24.43
+      },
+      {
+        "id": "system-specs/epson-printer.md#4",
+        "score": 23.8
+      },
+      {
+        "id": "runbooks/pos-printer-integration.md#1",
+        "score": 23.58
+      },
+      {
+        "id": "system-specs/epson-printer.md#1",
+        "score": 22.8
+      }
+    ],
+    "retrieved_docs": [
+      "runbooks/printer-driver-reinstall.md",
+      "system-specs/epson-printer.md",
+      "faq/printers-faq.md",
+      "runbooks/pos-printer-integration.md"
+    ],
+    "routing": {
+      "routing": "needs_clarification",
+      "reason": "Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.",
+      "confidence": 0.6,
+      "source": "rules (hard rule, LLM skipped)",
+      "signals": [
+        "asset_not_found"
+      ],
+      "case_votes": {
+        "l2_escalation": 1,
+        "l1_guided": 2
+      }
+    },
+    "guidance": null,
+    "summary": "Ticket INC-90002 | P2 | Printer not working\nRouting: needs_clarification - Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.\nSLA: first response 30 min, resolve 240 min, escalate to L2 after 90 min\nWarning: Asset PRN-9999-P9 does not exist in the asset list.\nPlease send: exact asset ID, what is shown on screen, when it started, and what was already tried.",
+    "action_results": [
+      {
+        "status": "done",
+        "action": "post_comment"
+      }
+    ]
+  }
+}
