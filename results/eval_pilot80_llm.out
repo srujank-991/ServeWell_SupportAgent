@@ -1,0 +1,22 @@
+Mode: LLM | tickets: 80
+running case agent ...
+
+Routing accuracy             92.5%
+L2 precision                 92.7%
+L2 recall                    92.7%
+Retrieval recall@10          52.6%
+Retrieval top-1 doc hit      81.2%
+Grounding pass (L1)         100.0%
+
+Routing accuracy by chaos_type:
+  none              74/80
+
+First 8 routing errors (id, expected, got, subject):
+   ('INC-00097', 'l1_guided', 'l2_escalation', 'POS terminal T1 running very slow during peak hour')
+   ('INC-00102', 'l1_guided', 'l2_escalation', 'Paper jam in receipt printer PRN-0117-P1 blocking ')
+   ('INC-00181', 'l1_guided', 'l2_escalation', 'End-of-day settlement failing on Terminal 1')
+   ('INC-00223', 'l2_escalation', 'needs_clarification', 'POS Terminal T1 Cash Drawer Not Responding to Open')
+   ('INC-00229', 'l2_escalation', 'l1_guided', 'PIN Pad unresponsive on Terminal 1 - unable to pro')
+   ('INC-00245', 'l2_escalation', 'l1_guided', 'POS terminal losing network connection intermitten')
+
+Results saved to: /Users/srujankumar/Desktop/PhData/ServeWell_SupportAgent/results/eval_llm_20261210-150921.json (+ readable report: eval_llm_20261210-150921.md)

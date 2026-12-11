@@ -1,0 +1,74 @@
+Mode: LLM (Claude)
+
+=== INPUT TICKET (full JSON) ===
+{
+  "ticket_id": "INC-90002",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "submitted_by": "Test Submitter",
+  "contact_phone": "+91-70000-00000",
+  "date_opened": "2026-12-07T13:20:00+05:30",
+  "priority": "P2",
+  "category": "Printers",
+  "subcategory": "Offline",
+  "subject": "Printer not working",
+  "description": "The printer is not working. Please help.",
+  "asset_id": "PRN-9999-P9",
+  "system_version": "EpsonTM-T88VI v1.12",
+  "tags": [
+    "printer"
+  ],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": []
+}
+
+>>> APPROVAL NEEDED: post_comment
+Decided by: rules (hard rule, LLM skipped) | confidence 0.60
+Ticket INC-90002 | P2 | Printer not working
+Routing: needs_clarification - Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.
+SLA: first response 30 min, resolve 240 min, escalate to L2 after 90 min
+Warning: Asset PRN-9999-P9 does not exist in the asset list.
+Please send: exact asset ID, what is shown on screen, when it started, and what was already tried.
+Payload: {'question': 'Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.'}
+Approve? [y/N] 
+=== SIMILAR SOLVED CASES (own label excluded) ===
+  INC-00016  score 10.84  routed l2_escalation      StarMC Print v2 Printer (PRN-0120-P1) Showing Offl
+  INC-00068  score 8.74   routed l1_guided          Receipt printer offline at Bhandup store
+  INC-00031  score 8.55   routed l1_guided          Kitchen receipt printer not responding
+  docs used by these cases (boosted in retrieval): ['faq/printers-faq.md', 'runbooks/pos-printer-integration.md', 'runbooks/printer-driver-reinstall.md', 'runbooks/printer-offline.md', 'system-specs/epson-printer.md', 'system-specs/star-printer.md']
+
+=== ENRICHMENT ===
+Asset found: False | Store: ServeWell - Banjara Hills | Warnings: ['Asset PRN-9999-P9 does not exist in the asset list.']
+
+=== RETRIEVED RUNBOOK SECTIONS ===
+  runbooks/printer-driver-reinstall.md#12                 score 40.61
+  runbooks/printer-driver-reinstall.md#2                  score 38.1
+  runbooks/printer-driver-reinstall.md#1                  score 37.84
+  system-specs/epson-printer.md#0                         score 28.79
+  system-specs/epson-printer.md#2                         score 27.09
+  faq/printers-faq.md#4                                   score 26.22
+  runbooks/pos-printer-integration.md#2                   score 24.43
+  system-specs/epson-printer.md#4                         score 23.8
+  runbooks/pos-printer-integration.md#1                   score 23.58
+  system-specs/epson-printer.md#1                         score 22.8
+
+=== ROUTING ===
+{'routing': 'needs_clarification', 'reason': 'Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.', 'confidence': 0.6, 'source': 'rules (hard rule, LLM skipped)', 'signals': ['asset_not_found'], 'case_votes': {'l2_escalation': 1, 'l1_guided': 2}}
+
+=== GUARDRAIL CHECKS ===
+  [PASS] retrieval: Runbook match ok (score 40.6).
+  [PASS] confidence: Routing confidence ok.
+
+=== ACTIONS ===
+[{'status': 'done', 'action': 'post_comment'}]
+
+=== SUMMARY ===
+Ticket INC-90002 | P2 | Printer not working
+Routing: needs_clarification - Asset ID in the ticket is not in the asset list; ask the store to confirm the asset.
+SLA: first response 30 min, resolve 240 min, escalate to L2 after 90 min
+Warning: Asset PRN-9999-P9 does not exist in the asset list.
+Please send: exact asset ID, what is shown on screen, when it started, and what was already tried.
+
+Results saved to: /Users/srujankumar/Desktop/PhData/ServeWell_SupportAgent/results/demo_INC-90002_20261211-110410.json
+Console output saved to: /Users/srujankumar/Desktop/PhData/ServeWell_SupportAgent/results/demo_INC-90002_20261211-110410.out

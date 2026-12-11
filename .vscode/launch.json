@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug INC-00097",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "servewell_agent.cli.run_demo",
+      "args": ["--ticket", "INC-00097", "--auto-approve", "--verbose"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

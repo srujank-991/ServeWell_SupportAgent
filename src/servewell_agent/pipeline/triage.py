@@ -5,8 +5,8 @@ Rules run first and are always available. If an LLM is available it makes the
 final call, but it sees the rule result and the evidence."""
 import re
 
-from servewell_agent.config import vprint
-from servewell_agent.llm import ask_json
+# from servewell_agent.config import vprint   # only used by the commented-out code below
+# from servewell_agent.llm import ask_json   # only used by the commented-out code below
 
 # Topics that are backend/integration problems - L1 cannot fix these (seen in the training labels).
 L2_TOPICS = ["loyalty"]
@@ -57,33 +57,56 @@ def parse_confidence(value, default=0.5):
     return min(max(value, 0.0), 1.0)
 
 
-SYSTEM_PROMPT = """You are an L1 IT support triage assistant for ServeWell, a restaurant chain.
-Decide how to route the incident. Use ONLY the evidence given.
-Routing options:
-- l1_guided: a runbook can solve it and L1 has not already tried those steps.
-- l2_escalation: L1 steps were already tried without success, or it needs backend/hardware/engineering access.
-- needs_clarification: the ticket is too vague, contradictory, or refers to an asset/system that does not exist.
-Answer with JSON only: {"routing": "...", "confidence": 0.0-1.0, "reason": "one or two sentences"}"""
-
-
-def decide_routing(ticket, enriched, chunks):
-    rule_route, rule_reason, signals = rule_based_routing(ticket, enriched)
-    vprint("\n=== RULE-BASED ROUTING ===")
-    vprint("Rule-based routing:", rule_route, "| reason:", rule_reason, "| signals:", signals)
-    result = {"routing": rule_route, "reason": rule_reason, "confidence": 0.6, "source": "rules", "signals": signals}
-
-    notes = history_notes(ticket)
-    notes_text = "\n".join("- " + n for n in notes) if notes else "none"
-    evidence = "TICKET:\nSubject: %s\nDescription: %s\nPriority: %s\nL1 history notes (%d):\n%s\nEscalation flag: %s\n\nWARNINGS: %s\n\nTOP RUNBOOK SECTIONS: %s\n\nRULE-BASED SUGGESTION: %s (%s)" % (
-        ticket["subject"], ticket["description"], ticket["priority"], len(notes), notes_text,
-        ticket.get("escalation_flag"), enriched["warnings"] or "none",
-        [c["id"] for c in chunks], rule_route, rule_reason)
-    vprint("\n=== ROUTING EVIDENCE ===")
-    vprint(evidence)
-    vprint("\n=== LLM ROUTING DECISION ===")
-    answer = ask_json(SYSTEM_PROMPT, evidence)
-    if answer and answer.get("routing") in ("l1_guided", "l2_escalation", "needs_clarification"):
-        result = {"routing": answer["routing"], "reason": answer.get("reason", ""),
-                  "confidence": parse_confidence(answer.get("confidence")), "source": "llm", "signals": signals,
-                  "rule_suggestion": rule_route}
-    return result
+# NOT USED: routing with the LLM now happens in agent.py (ROUTING_PROMPT, decide_routing_with_cases).
+# Kept here, commented out, for reference.
+# SYSTEM_PROMPT = """You are an L1 IT support triage assistant for ServeWell, a restaurant chain.
+# Decide how to route the incident. Use ONLY the evidence given.
+# Routing options:
+# - l1_guided: a runbook can solve it and L1 has not already tried those steps.
+# - l2_escalation: L1 steps were already tried without success, or it needs backend/hardware/engineering access.
+# - needs_clarification: the ticket is too vague, contradictory, or refers to an asset/system that does not exist.
+# Answer with JSON only: {"routing": "...", "confidence": 0.0-1.0, "reason": "one or two sentences"}"""
+#
+# '''
+#
+# New
+# SYSTEM_PROMPT = """You are an L1 IT support triage assistant for ServeWell, a restaurant chain.
+# Decide how to route the incident. Use ONLY the evidence given.
+# Routing options:
+# - l1_guided: a runbook can solve it and L1 has not already tried those steps.
+# - l2_escalation: L1 steps were already tried without success, or it needs backend/hardware/engineering access.
+# - needs_clarification: the ticket is too vague, contradictory, or refers to an asset/system that does not exist.
+# Rules for reading the evidence:
+# - Judge the L1 history notes only by what they literally say. If a note says the issue was "restored", "resolved" or "working", L1's attempt SUCCEEDED. Do not assume a fix was temporary unless a note says so.
+# - The escalation flag is a weak signal. It alone is not evidence that L1 failed. Escalate only when the notes or ticket text show the L1 steps did not work, or the fix needs backend/hardware/engineering access.
+# - If the rule-based suggestion is l1_guided and you find no explicit sign of failure in the notes, keep l1_guided.
+# Answer with JSON only: {"routing": "...", "confidence": 0.0-1.0, "reason": "one or two sentences"}"""
+# This adds the three-bullet "Rules for reading the evidence" block. Nothing else in the prompt changes.
+# '''
+#
+# def decide_routing(ticket, enriched, chunks):
+#     rule_route, rule_reason, signals = rule_based_routing(ticket, enriched)
+#     vprint("\n=== RULE-BASED ROUTING ===")
+#     vprint("Rule-based routing:", rule_route, "| reason:", rule_reason, "| signals:", signals)
+#     result = {"routing": rule_route, "reason": rule_reason, "confidence": 0.6, "source": "rules", "signals": signals}
+#
+#     notes = history_notes(ticket)
+#     notes_text = "\n".join("- " + n for n in notes) if notes else "none"
+#     '''
+#     New
+# ...L1 history notes (%d):\n%s\nEscalation flag (weak signal, not proof L1 failed): %s\n\nWARNINGS...
+# Only the label text changes. The arguments to the % formatting stay the same.
+#     '''
+#     evidence = "TICKET:\nSubject: %s\nDescription: %s\nPriority: %s\nL1 history notes (%d):\n%s\nEscalation flag: %s\n\nWARNINGS: %s\n\nTOP RUNBOOK SECTIONS: %s\n\nRULE-BASED SUGGESTION: %s (%s)" % (
+#         ticket["subject"], ticket["description"], ticket["priority"], len(notes), notes_text,
+#         ticket.get("escalation_flag"), enriched["warnings"] or "none",
+#         [c["id"] for c in chunks], rule_route, rule_reason)
+#     vprint("\n=== ROUTING EVIDENCE ===")
+#     vprint(evidence)
+#     vprint("\n=== LLM ROUTING DECISION ===")
+#     answer = ask_json(SYSTEM_PROMPT, evidence)
+#     if answer and answer.get("routing") in ("l1_guided", "l2_escalation", "needs_clarification"):
+#         result = {"routing": answer["routing"], "reason": answer.get("reason", ""),
+#                   "confidence": parse_confidence(answer.get("confidence")), "source": "llm", "signals": signals,
+#                   "rule_suggestion": rule_route}
+#     return result

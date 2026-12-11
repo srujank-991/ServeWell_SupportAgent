@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-07T21:14:57",
-  "mode": "OFFLINE",
-  "model": null,
+  "run_at": "2026-12-10T15:09:21",
+  "mode": "LLM",
+  "model": "claude-haiku-5-5",
   "settings": {
     "folder": "train",
     "labels": "train_labels.json",
@@ -10,37 +10,55 @@
   },
   "metrics": {
     "tickets": 80,
-    "routing_accuracy": 0.9375,
-    "l2_precision": 1.0,
-    "l2_recall": 0.878,
+    "routing_accuracy": 0.925,
+    "l2_precision": 0.9268,
+    "l2_recall": 0.9268,
     "retrieval_recall_at_10": 0.5262,
     "retrieval_top1_doc_hit": 0.8125,
     "grounding_pass_l1": 1.0
   },
   "counts": {
     "n": 80,
-    "correct": 75,
-    "tp": 36,
-    "fp": 0,
-    "fn": 5,
+    "correct": 74,
+    "tp": 38,
+    "fp": 3,
+    "fn": 3,
     "rec_hit": 191,
     "rec_tot": 363,
     "top1": 65,
-    "l1": 44,
-    "grounded": 44
+    "l1": 38,
+    "grounded": 38
   },
   "by_chaos_type": {
     "none": {
-      "correct": 75,
+      "correct": 74,
       "total": 80
     }
   },
   "routing_errors": [
     {
-      "ticket_id": "INC-00175",
+      "ticket_id": "INC-00097",
+      "expected": "l1_guided",
+      "got": "l2_escalation",
+      "subject": "POS terminal T1 running very slow during peak hour"
+    },
+    {
+      "ticket_id": "INC-00102",
+      "expected": "l1_guided",
+      "got": "l2_escalation",
+      "subject": "Paper jam in receipt printer PRN-0117-P1 blocking "
+    },
+    {
+      "ticket_id": "INC-00181",
+      "expected": "l1_guided",
+      "got": "l2_escalation",
+      "subject": "End-of-day settlement failing on Terminal 1"
+    },
+    {
+      "ticket_id": "INC-00223",
       "expected": "l2_escalation",
-      "got": "l1_guided",
-      "subject": "Payment gateway timeout errors on Terminal 1 durin"
+      "got": "needs_clarification",
+      "subject": "POS Terminal T1 Cash Drawer Not Responding to Open"
     },
     {
       "ticket_id": "INC-00229",
@@ -53,18 +71,6 @@
       "expected": "l2_escalation",
       "got": "l1_guided",
       "subject": "POS terminal losing network connection intermitten"
-    },
-    {
-      "ticket_id": "INC-00282",
-      "expected": "l2_escalation",
-      "got": "l1_guided",
-      "subject": "POS Terminal T1 fails to boot – stuck on splash sc"
-    },
-    {
-      "ticket_id": "INC-00305",
-      "expected": "l2_escalation",
-      "got": "l1_guided",
-      "subject": "Receipt printer outputting blank pages at Wakad lo"
     }
   ],
   "tickets": [
@@ -75,9 +81,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The loyalty points sync failure is a backend integration issue (POS-to-loyalty database) that the retrieved L1 runbook sections do not cover, and L1 has made no prior attempts. Similar solved cases with the same symptom were routed to L2 for backend investigation, and the ticket's own facts point the same way.",
       "expected_docs": [
         "runbooks/online-orders-sync-failure.md",
         "runbooks/network-router-offline.md",
@@ -113,9 +119,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket matches the PIN pad runbook's unresponsive-device symptoms and L1 has no prior attempts, so guided troubleshooting (diagnostics, error code check, power cycle) should come first. The expired warranty and P3 priority do not block L1 steps, though escalation should follow if E002/E003 or hardware failure is confirmed.",
       "expected_docs": [
         "runbooks/pos-pin-pad.md",
         "runbooks/pos-payment-error.md",
@@ -139,7 +145,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -155,9 +161,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket describes a backend loyalty sync failure starting at a specific time while POS checkout otherwise works, with no L1 troubleshooting attempted and no runbook covering loyalty backend sync. This requires backend/integration access beyond L1, consistent with the similar solved cases.",
       "expected_docs": [
         "runbooks/online-orders-sync-failure.md",
         "runbooks/network-router-offline.md",
@@ -193,9 +199,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
+      "decided_by": "llm",
       "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "reason": "A runbook covers scanner read failures and L1 has made zero prior attempts, so guided first-line troubleshooting should be tried before escalation. The escalation flag and expired warranty are noted, but the ticket gives no evidence that L1 steps were exhausted or that hardware replacement is required yet.",
       "expected_docs": [
         "runbooks/pos-scanner.md",
         "system-specs/foodtech-pos.md"
@@ -218,7 +224,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -234,9 +240,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports a receipt printer not printing on terminal T1 with zero prior L1 notes or attempts, and the runbook (pos-printer-integration.md) covers this known issue, so L1 guided troubleshooting should come first. The expired warranty is not a reason to bypass L1 steps, though it may matter if hardware replacement is later needed.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -263,7 +269,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 10 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -279,9 +285,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 already performed the runbook driver reinstall steps and a prior L1 note recorded a driver mismatch with a follow-up scheduled, yet the printer remains offline with ERR-P502 and is not detected, so the runbook path has been exhausted. Backend/hardware diagnosis and possibly RMA are now needed, and the printer is also out of warranty.",
       "expected_docs": [
         "runbooks/printer-offline.md",
         "runbooks/printer-driver-reinstall.md",
@@ -316,9 +322,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 has already performed the runbook-level steps (restart, WiFi/ethernet failover, log collection) and the intermittent disconnections persist during peak hours, and the runbook requires L2 escalation when a restart does not resolve the issue or the problem requires configuration or hardware-level investigation. The recent FoodTech v5.1.0 update with no rollback attempted also points to L2 scope, though the ticket is not a clear match to any single precedent.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -354,9 +360,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "Two L1 attempts have already been made, including escalation to L2 Backend Systems, which identified a 12GB transaction log and recommended cleanup and DB optimization, yet the issue persists and the ticket is escalation-flagged. The remaining fix (database and log work on the backend) requires L2 access rather than another L1 runbook step.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "system-specs/foodtech-pos.md",
@@ -389,9 +395,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket describes a settlement timeout with only a single refresh attempt and one prior L1 note that advised checking network connectivity and restarting settlement, which the manager has not confirmed as completed; the runbook steps (e.g., Settlement Recovery retry) are still untried, so L1 guidance can proceed before any L2 escalation.",
       "expected_docs": [
         "runbooks/pos-end-of-day.md",
         "runbooks/network-slow.md",
@@ -419,7 +425,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -435,9 +441,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket is a standard USB-connected Epson TM-T88VI not-detected issue covered by the printer-offline runbook. L1 has only asked staff to check USB connections and power cycle the printer, and the outcome is still awaited, so the L1 runbook steps (including driver reinstall) have not been exhausted. Confidence is moderate because the ticket was logged as having a prior L1 note with no confirmation of results yet.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -465,7 +471,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 8 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -481,9 +487,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket describes a known EOD settlement hang at cash reconciliation with no prior L1 notes, no escalation flag, and a runbook (pos-end-of-day.md) covering this failure mode, so L1 steps have not yet been exhausted. The expired warranty does not change the L1 path since the runbook steps are software-level.",
       "expected_docs": [
         "runbooks/pos-end-of-day.md",
         "runbooks/pos-slow-performance.md",
@@ -507,7 +513,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -523,9 +529,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket has no prior L1 attempts recorded (0 notes, empty history), and a runbook for printer-offline/not-responding issues exists that L1 can follow first. The escalation flag is set, but nothing in the evidence shows L1 steps were exhausted or that backend/hardware access is required yet.",
       "expected_docs": [
         "runbooks/printer-offline.md",
         "runbooks/pos-printer-integration.md",
@@ -554,7 +560,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -570,9 +576,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 has already tried the runbook steps (queue clearing, restarts, disable/re-enable in Device Manager) without success, and the driver remains in a 'not fully installed' warning state with error 0x00000050, which the runbook defers to L2 for driver package download and remote installation. Escalation is appropriate rather than another L1-guided pass.",
       "expected_docs": [
         "runbooks/printer-driver-reinstall.md",
         "runbooks/pos-printer-integration.md",
@@ -605,9 +611,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 has already attempted terminal restart, network checks, settings verification, and a remote loyalty module cache reset, all without success, and prior L1 notes already recommended L2 backend analysis of the loyalty sync service. The persistent LSY-4002 sync timeout points to backend/service-level investigation beyond L1 runbook scope.",
       "expected_docs": [
         "system-specs/orbitpos.md",
         "runbooks/online-orders-sync-failure.md",
@@ -642,9 +648,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "A paper jam in the StarMC Print v2 feed mechanism matches runbook section 3 and the runbook covers safe clearance. L1 history shows zero prior notes and no L1 attempts are documented, so the runbook steps have not yet been tried, though the ticket's mention of an unsuccessful clearing attempt is unverified and the expired warranty doesn't change the L1 path.",
       "expected_docs": [
         "runbooks/printer-paper-jam.md",
         "runbooks/pos-printer-integration.md",
@@ -672,7 +678,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -688,9 +694,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket shows no prior L1 attempts beyond a single soft reboot, so the runbook's diagnostic steps (Diagnostics Portal, touch hardware test) have not been tried and can resolve or narrow the issue. Escalation criteria such as three failed resolution attempts or confirmed touch hardware failure are not yet met.",
       "expected_docs": [
         "runbooks/pos-screen-frozen.md",
         "system-specs/orbitpos.md",
@@ -732,9 +738,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports intermittent network drops on T1 with only one restart attempted and zero prior L1 notes, so the network troubleshooting runbook steps (cable check, router restart, DHCP/connectivity verification) have not yet been exhausted. The expired warranty warning is a hardware-replacement consideration, not a reason to skip L1 guidance at this stage.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -765,7 +771,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -781,9 +787,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "A runbook covers POS receipt printer integration and the ticket shows only one prior L1 step (restart and cable check) with no indication of runbook-level steps like the Hardware Configuration verification being attempted. The expired warranty is a note for later hardware decisions, not a reason to bypass L1 guidance at this stage.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -811,7 +817,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -827,9 +833,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports a standard offline receipt printer with no visible errors and no prior L1 attempts, so the printer-offline runbook can guide initial troubleshooting. Nothing in the evidence indicates L1 steps were exhausted or that backend/hardware access is needed yet.",
       "expected_docs": [
         "runbooks/printer-offline.md",
         "runbooks/pos-printer-integration.md",
@@ -857,7 +863,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 8 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -873,9 +879,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 has already exhausted the runbook steps (multiple power cycles, firmware check, a third power cycle, and queue clearing) without resolution, and the prior notes show escalation was initiated pending L2 remote diagnostics. The warranty expiry is a warning, not a reason to keep this at L1, and the ticket needs L2 hardware/firmware diagnosis.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -909,9 +915,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The submitter has already completed the L1 runbook steps (power cycling, cable checks, IP verification, service restarts), and prior L1 notes show network diagnostics timed out with the device not responding to discovery, and L1 already escalated once. The runbook's escalation criteria (printer cannot obtain IP after power cycle, unreachable via ping) are met, so this requires L2 network/hardware diagnosis rather than another L1 guided fix.",
       "expected_docs": [
         "runbooks/printer-offline.md",
         "runbooks/pos-printer-integration.md",
@@ -945,9 +951,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 has already attempted the runbook-level steps (cable checks, USB reseat, driver uninstall/reinstall, restart) and the error persists, with the ticket already flagged for escalation. The symptoms (device error in Device Manager, no response after driver reinstall) point to a hardware or port-level fault beyond L1 scope, and the warranty expiry is a further reason for L2 hardware assessment.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -982,9 +988,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The ticket shows L1 already performed a hard reset, network checks, and safe mode boot, and prior L1 notes confirm the database connection refusal is isolated to terminal T1, which points to backend/database or storage issues beyond L1 runbook scope. The runbook steps (extended power cycle, boot checks) overlap with what was already tried, so L2 escalation is appropriate.",
       "expected_docs": [
         "runbooks/pos-startup-failure.md",
         "system-specs/foodtech-pos.md",
@@ -1015,9 +1021,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket has no prior L1 notes or escalation flag, so the runbook steps (wait 10 minutes, observe loop, forced power cycle, SSH log review) have not been exhausted and can be guided by L1. The expired warranty is noted but does not by itself require escalation, and the description is consistent with the known startup-failure issue.",
       "expected_docs": [
         "runbooks/pos-startup-failure.md",
         "runbooks/pos-screen-frozen.md",
@@ -1043,7 +1049,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 4 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1059,9 +1065,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.93,
+      "reason": "L1 has already completed the power cycle and waited, the screen remains frozen, and the ticket was already assigned to L2 POS Technical; the runbook's resolution steps (soft restart, logout attempt, power cycle) have been exhausted without success, so L2 remote diagnostics/hard reset is required.",
       "expected_docs": [
         "runbooks/pos-screen-frozen.md",
         "system-specs/foodtech-pos.md",
@@ -1093,9 +1099,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The ticket already has two prior L1 notes, the L1 troubleshooting steps and runbook checks were attempted without success, and the escalation flag is set. The issue is intermittent and recurring after reboot, which calls for L2 remote diagnostics and log/thermal/memory analysis rather than further L1 steps.",
       "expected_docs": [
         "runbooks/pos-screen-frozen.md",
         "runbooks/pos-software-update.md",
@@ -1128,9 +1134,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 history notes say the issue was escalated or not resolved.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket is for OrbitPOS v2.0, which does not match the FoodTech v4.2.x/v5.1.x environments the runbook covers, so L1 guidance may not apply. The prior L1 note shows initial troubleshooting was already done and it explicitly awaits L2 hardware diagnostics, and the warranty on the asset has expired, which needs L2 review of repair versus replacement.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -1166,9 +1172,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "L1 has already attempted the runbook-style steps (network checks, log review, cache clear, backup terminal test) and the issue is unresolved after two prior L1 notes, with the terminal freezing on settlement and resisting force-close. The ticket also reports the store's own attempts (waiting, Escape, Alt+F4, power cycle) without success, so further L1 guidance is unlikely to resolve it and backend or engineering access is needed.",
       "expected_docs": [
         "runbooks/pos-end-of-day.md",
         "runbooks/pos-screen-frozen.md",
@@ -1198,11 +1204,11 @@
       "category": "POS",
       "subject": "POS terminal T1 running very slow during peak hours",
       "expected": "l1_guided",
-      "got": "l1_guided",
-      "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": false,
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 already cleared the POS cache and restarted the terminal, which restored performance only temporarily and the issue is recurring during peak hours, and the ticket is already flagged for escalation. The precedent cases had zero prior L1 attempts, so they do not apply here; the rule-based suggestion ignores the documented failed L1 steps.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "system-specs/orbitpos.md",
@@ -1223,16 +1229,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -1243,9 +1239,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "Prior L1 notes show remote diagnostics failed (device not responding to pings) and hardware escalation was already queued, and the submitter has already tried a force restart and cable checks without success. Remaining steps require L2/hardware access, not further L1 runbook steps.",
       "expected_docs": [
         "runbooks/pos-screen-frozen.md",
         "system-specs/foodtech-pos.md",
@@ -1275,11 +1271,11 @@
       "category": "Printers",
       "subject": "Paper jam in receipt printer PRN-0117-P1 blocking orders",
       "expected": "l1_guided",
-      "got": "l1_guided",
-      "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": false,
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket is flagged for escalation and the asset's warranty has expired, so hardware replacement or repair would need L2 handling rather than a standard L1 runbook fix. The user also states they already tried clearing the jam and paper remains stuck, indicating L1-level attempts have failed.",
       "expected_docs": [
         "runbooks/printer-paper-jam.md",
         "faq/printers-faq.md",
@@ -1301,16 +1297,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -1321,9 +1307,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket describes intermittent POS network disconnects with no prior L1 attempts recorded, and the top runbook sections address POS connectivity troubleshooting that L1 can guide first. The expired warranty and P2 urgency do not by themselves require L2 access, though the lack of any documented L1 steps and the hardware-possible symptom leave some uncertainty.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-router-offline.md",
@@ -1369,9 +1355,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "This is a known paper jam issue covered by the printer-paper-jam runbook, and the ticket shows zero prior L1 attempts, so L1 can guide clearance steps first. The expired warranty is not a blocker for L1-guided troubleshooting, though L2 hardware service may be needed if the jam cannot be cleared.",
       "expected_docs": [
         "runbooks/printer-paper-jam.md",
         "faq/printers-faq.md",
@@ -1397,7 +1383,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1413,9 +1399,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
+      "decided_by": "llm",
       "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "reason": "The ticket reports an unresponsive cash drawer with no prior L1 attempts logged, and the runbook covers cash drawer diagnosis, so L1 can work the documented steps first. However, the ticket does not name the POS system (FoodTech vs OrbitPOS), which the runbook treats as significant, so confidence is moderate.",
       "expected_docs": [
         "runbooks/pos-cash-drawer.md",
         "system-specs/foodtech-pos.md",
@@ -1439,7 +1425,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1455,9 +1441,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "Loyalty points not syncing from the POS to the loyalty backend is a backend integration failure outside L1 runbooks, and the ticket already carries an escalation flag. The warranty expiry is not a routing factor here since the issue is software/backend rather than hardware.",
       "expected_docs": [
         "runbooks/online-orders-sync-failure.md",
         "runbooks/network-router-offline.md",
@@ -1495,9 +1481,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 already performed remote log review, verified gateway parameters, and confirmed network stability, and the issue persists with card charges and duplicates. The runbook's L1 cable-reseat/restart steps were largely covered by the submitter's restarts and connectivity checks, and the ongoing gateway timeouts with duplicate charges need L2 payment-systems diagnostics on the processor side.",
       "expected_docs": [
         "runbooks/pos-payment-error.md",
         "runbooks/network-slow.md",
@@ -1529,9 +1515,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "No prior L1 attempts are recorded, and the runbook offers L1 steps (soft restart, error check, network verification) that have not yet been tried. The intermittent network drop is not yet shown to meet the escalation criteria, and the expired warranty alone does not require L2 routing.",
       "expected_docs": [
         "runbooks/network-router-offline.md",
         "runbooks/network-devices-not-connecting.md",
@@ -1558,7 +1544,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1574,9 +1560,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket describes a backend loyalty sync failure (points deducted on the backend but not credited to member accounts) with no L1 troubleshooting attempts recorded, and no runbook covers loyalty backend integration. Per the precedent cases, this requires L2 backend investigation rather than L1 guided steps; the expired warranty does not change the route.",
       "expected_docs": [
         "runbooks/online-orders-sync-failure.md",
         "runbooks/network-router-offline.md",
@@ -1614,9 +1600,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 already tried the runbook steps (power cycle, lens cleaning, cable checks, factory reset and driver reinstall) without success, and the prior note states hardware replacement escalation is required if the issue persists. The scanner is still failing completely, so it should go to L2 for hardware replacement handling, noting the warranty expired on 2024-04-12.",
       "expected_docs": [
         "runbooks/pos-scanner.md",
         "system-specs/foodtech-pos.md",
@@ -1646,9 +1632,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
+      "decided_by": "llm",
       "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "reason": "The ticket describes a frozen POS screen matching the pos-screen-frozen runbook, and L1 history shows zero prior notes, so basic runbook steps have not yet been tried. The escalation flag is set, but without any recorded L1 attempts, a guided runbook path is appropriate before L2 involvement.",
       "expected_docs": [
         "runbooks/pos-screen-frozen.md",
         "runbooks/pos-startup-failure.md",
@@ -1675,7 +1661,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1691,9 +1677,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 has already completed the runbook steps (power cycle, cable check, Device Manager check, driver reinstall) and the issue persists, with the driver install failing on access denied and the device showing as Unknown Device. This requires L2 hardware/driver-level diagnostics beyond L1 scope.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -1728,9 +1714,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket describes payments stuck during authorization on terminal T1, which matches runbook section 3 symptoms, and there are zero prior L1 attempts, so a runbook step such as the Clear Transaction Buffer procedure can be tried first. The similar escalated cases involve specific error codes and duplicate charges not present here, and the expired warranty does not by itself require L2 at this stage.",
       "expected_docs": [
         "runbooks/pos-payment-error.md",
         "runbooks/network-slow.md",
@@ -1757,7 +1743,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 8 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1773,9 +1759,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 has already attempted power cycle, cable check, queue clear, and driver verification, and prior L1 notes already escalated with the escalation flag active; the persistent garbled output on a Epson TM-T88VI with a warranty expired on 2025-09-26 points to hardware/firmware diagnosis requiring L2 access. The runbook print-quality steps (density, paper, printhead cleaning) were not documented as tried, but the escalation flag and prior unsuccessful steps make L2 the appropriate route.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-wrong-output.md",
@@ -1810,9 +1796,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "L1 has only completed one step (confirmed power/USB and asked for a POS restart, with no documented outcome), so the runbook steps such as driver reinstall have not yet been tried. Nothing indicates backend, hardware, or engineering access is needed yet, so the issue remains solvable at L1.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -1840,7 +1826,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1856,9 +1842,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 already performed the runbook steps (driver reinstall/USB reset, with remote connection and driver rollback attempted) without success, and the printer still does not appear in the POS or Device Manager, so the remaining work needs L2 hardware/backend access. The ticket is internally consistent, so clarification is not needed.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -1891,9 +1877,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket is a known POS printer offline issue with a matching runbook, and L1 history shows 0 prior notes, so no L1 steps beyond a power cycle have been exhausted. The expired warranty is a warning only and does not by itself require escalation, though the printer's hardware status should be checked if the runbook steps fail.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -1917,7 +1903,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -1931,11 +1917,11 @@
       "category": "POS",
       "subject": "Payment gateway timeout errors on Terminal 1 during peak hours",
       "expected": "l2_escalation",
-      "got": "l1_guided",
-      "correct": false,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket shows L1 already acted (store manager switched to Terminal 2), the escalation flag is set, and E201 gateway timeouts on a single terminal during peak hours match runbook escalation triggers requiring backend/gateway investigation that L1 cannot perform. The rule-based suggestion of l1_guided ignores that L1 steps were already taken and the escalation flag is True.",
       "expected_docs": [
         "runbooks/pos-payment-error.md",
         "runbooks/network-slow.md",
@@ -1958,16 +1944,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -1976,11 +1952,11 @@
       "category": "POS",
       "subject": "End-of-day settlement failing on Terminal 1",
       "expected": "l1_guided",
-      "got": "l1_guided",
-      "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": false,
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket carries an escalation flag and an expired-warranty warning, and it shows zero L1 steps documented, so L1 cannot yet confirm the runbook was attempted. However, the escalation flag and the need for backend/hardware assessment on an out-of-warranty asset point toward L2 rather than a purely guided L1 fix.",
       "expected_docs": [
         "runbooks/pos-end-of-day.md",
         "runbooks/pos-payment-error.md",
@@ -2003,16 +1979,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -2023,9 +1989,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The customer has already exhausted the L1 runbook steps (restart, cable checks, driver reinstall, queue clear, test print) and L1 had already attempted a power cycle and firmware check and escalated to L2 Hardware; the issue persists and requires backend/hardware-level diagnosis, with the warranty expiry noted as a factor in any hardware decision.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -2059,9 +2025,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket describes a classic FoodTech startup hang with no prior L1 notes, and the runbook's escalation path (log analysis, service restart) has not been tried yet, so L1 guidance is appropriate. The expired warranty is not a routing blocker since the fix is software-level guidance, though it may matter if hardware replacement is later needed.",
       "expected_docs": [
         "runbooks/pos-startup-failure.md",
         "runbooks/pos-screen-frozen.md",
@@ -2088,7 +2054,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2104,9 +2070,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 already performed reboots, queue clearing, and remote template/firmware checks without resolution, and the escalation flag is set. The runbook steps for garbled/misaligned output (encoding and print width fixes) are the kind L1 would normally attempt, but the prior notes indicate a template configuration mismatch requiring L2 firmware rollback or template reconfiguration, and the warranty has expired, which L2 should assess.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2141,9 +2107,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "L1 history shows 0 prior notes and no escalation flag, so no L1 steps have been tried yet and a runbook (payment terminal status/IP/gateway checks, pre-IT soft restart and connectivity verification) can be applied. The expired warranty is not a reason to escalate on its own, though hardware replacement may need to be considered if L1 steps fail.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -2189,9 +2155,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket reports intermittent network drops on terminal T1 with no prior L1 attempts logged, so runbook-guided network diagnosis (distinguishing WiFi vs ethernet, connectivity checks) is appropriate first. The expired warranty and runbook's latency/instability escalation criteria are not yet triggered by evidence in this ticket, so escalation can follow if L1 steps fail.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -2222,7 +2188,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2238,9 +2204,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 already performed the runbook steps (restarts, disk and cache analysis) and the issue persists, with escalation flag set and a database connection timeout pointing to backend/database-level investigation beyond L1 scope. The warranty expiry is a hardware-related consideration that also requires L2 review.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "system-specs/orbitpos.md",
@@ -2272,9 +2238,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The runbook's garbled-output steps (test print, encoding fix, print width) were not the ones L1 already tried; L1 instead tried power cycle, print head cleaning, cable check, paper swap, and settings review, and firmware was confirmed current, with prior L1 notes already escalating to L2 Hardware. Persistent garbled output after these steps points to hardware, matching the precedent cases that were routed to L2.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2309,9 +2275,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The symptoms match the pos-slow-performance runbook's known patterns (lag during peak hours, temporary relief after restart, progressive worsening) and L1 has made no prior attempts, so a runbook-guided first-line fix applies. The expired warranty does not block L1 runbook steps, though the recurring pattern should be watched for escalation if CPU-heavy processes keep spiking.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "runbooks/network-slow.md",
@@ -2337,7 +2303,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2353,9 +2319,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket describes blank receipt output matching runbook printer-wrong-output section 3, with zero prior L1 notes and no indication L1 steps were already tried, so a runbook-guided L1 path is appropriate. The escalation flag is set, but the evidence shows no failed L1 attempts, and the precedent Case 1 with identical symptoms was routed l1_guided.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2384,7 +2350,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2400,9 +2366,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports slow POS performance during peak hours with only one restart attempted and no prior L1 notes, so the runbook's cache clear and restart steps have not yet been fully exhausted. Escalation criteria like persistent issues after all steps or version v5.1.x are not yet met, and the ticket does not reference a nonexistent asset or contradict itself.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "system-specs/foodtech-pos.md",
@@ -2426,7 +2392,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2442,9 +2408,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket describes garbled text and misaligned columns on a receipt printer, matching runbook section 3 symptoms, and the runbook's test-print steps (section 10) can diagnose encoding and print-width issues. No L1 troubleshooting has been recorded (0 L1 notes, no escalation flag), so the runbook steps have not yet been tried.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2483,11 +2449,11 @@
       "category": "POS",
       "subject": "POS Terminal T1 Cash Drawer Not Responding to Open/Close Commands",
       "expected": "l2_escalation",
-      "got": "l2_escalation",
-      "correct": true,
-      "decided_by": "rules",
+      "got": "needs_clarification",
+      "correct": false,
+      "decided_by": "llm",
       "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "reason": "The ticket describes a current failure of cash drawer POS-0064-T1, yet the L1 history says a hardware technician already replaced the solenoid and the drawer was confirmed working, so it is unclear whether this is a new or recurring incident and whether the asset status is contradictory. Clarification on current drawer status and whether the earlier repair has regressed is needed before routing.",
       "expected_docs": [
         "runbooks/pos-cash-drawer.md",
         "system-specs/foodtech-pos.md",
@@ -2519,9 +2485,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket matches the printer-wrong-output runbook's garbled-character symptoms, and there are zero prior L1 attempts, so the runbook's encoding fix (section 14) has not yet been tried. The expired warranty does not block L1 software-level steps, though it may matter if hardware replacement is later needed.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/printer-driver-reinstall.md",
@@ -2548,7 +2514,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2564,9 +2530,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports a not-detected printer with no prior L1 notes or attempts beyond a single power cycle, and a runbook covers driver reinstall and POS printer integration troubleshooting that L1 has not yet tried. Similar solved cases with prior L1 exhaustion escalated, but this ticket lacks that evidence, so guided L1 steps are appropriate first.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -2595,7 +2561,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 7 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2611,9 +2577,9 @@
       "expected": "l2_escalation",
       "got": "l1_guided",
       "correct": false,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket matches the PIN pad runbook's unresponsive-device symptoms and L1 has made no prior attempts, so guided troubleshooting should come first. The escalation flag and expired warranty are noted but do not by themselves show that L1 steps were exhausted or that hardware access is required.",
       "expected_docs": [
         "runbooks/pos-pin-pad.md",
         "runbooks/pos-payment-error.md",
@@ -2639,7 +2605,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 8 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2655,9 +2621,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket describes garbled, misaligned receipt output on PRN-0026-P1 matching runbook section 3 symptoms, and there are zero prior L1 notes showing runbook steps were already tried, so the character-encoding fix in runbook section 14 can be guided first. The printer is not stated to be a different system or a hardware failure, so escalation is not yet warranted.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2683,7 +2649,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2699,9 +2665,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "The ticket shows one prior L1 note where the ethernet cable was checked and a restart was advised, but the description says staff restarted once and the issue persists, without confirming the cable check was completed or that network-level troubleshooting was exhausted. Since L1 has not clearly exhausted the documented network steps and no backend or hardware access is required yet, guided L1 troubleshooting is appropriate, with escalation if the disconnections continue.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -2732,7 +2698,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2748,9 +2714,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 has already completed the basic troubleshooting (power cycles, cable check, queue clear, test print, driver verification) and prior L1 notes show driver logs were clean, so the runbook steps are exhausted. The remaining issue is suspected hardware/firmware and requires L2 Hardware Support, consistent with the similar solved cases.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/printer-driver-reinstall.md",
@@ -2785,9 +2751,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The submitter already completed the L1 runbook steps (power cycle of the drawer unit, obstruction check via manual override), and prior L1 diagnostics confirmed the drawer is recognized but solenoid commands are not executed, with escalation to hardware support already recommended. This requires hardware/solenoid inspection beyond L1 runbook steps.",
       "expected_docs": [
         "runbooks/pos-cash-drawer.md",
         "system-specs/orbitpos.md",
@@ -2819,9 +2785,9 @@
       "expected": "l2_escalation",
       "got": "l1_guided",
       "correct": false,
-      "decided_by": "rules",
+      "decided_by": "llm",
       "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "reason": "The ticket shows no prior L1 attempts (L1 history notes: 0, empty prior notes), and the runbook network troubleshooting steps for intermittent disconnects have not yet been tried, so L1 should guide the steps first. The escalation flag and warranty expiry are noted but do not by themselves show that L1 steps were exhausted, and the rule-based suggestion agrees.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-slow.md",
@@ -2852,7 +2818,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 5 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -2868,9 +2834,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket reports a blank-output symptom on an Epson TM-T88VI with no prior L1 attempts logged, and runbook steps (test print, print density/paper width checks, printhead cleaning) can be run first. The expired warranty is a cost/procurement concern rather than a reason to skip L1 diagnosis, though a hardware failure found during testing would need escalation.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/pos-printer-integration.md",
@@ -2914,9 +2880,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "The update has been frozen at 67% for over 20 minutes with stable network, and L1 has already tried waiting and a hard restart with no improvement, which the runbook's escalation criteria (stuck >15 minutes with stable connectivity, unresponsive terminal) explicitly cover. The v4.2.2 version is not the v4.2.3/v5.x case in the runbook, but the escalation conditions still apply and L1 steps are exhausted.",
       "expected_docs": [
         "runbooks/pos-software-update.md",
         "runbooks/pos-screen-frozen.md",
@@ -2950,9 +2916,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The submitter has already completed the basic troubleshooting steps and the L1 notes show the device is still absent from Device Manager after screenshot review, with the runbook's own escalation criteria (USB device not detected after multiple cycles, driver/hardware failure) met. The runbook driver reinstall is an L1-guided step, but the prior L1 note already judged it insufficient and recommended L2 hardware support, and the expired warranty adds to the need for L2 diagnosis.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -2984,11 +2950,11 @@
       "category": "POS",
       "subject": "POS Terminal T1 fails to boot – stuck on splash screen",
       "expected": "l2_escalation",
-      "got": "l1_guided",
-      "correct": false,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket already has an escalation flag set and prior L1 steps were attempted (power cycle by staff, and a prior L1 note advising power/network checks with no resolution), so the runbook's basic L1 steps are exhausted. The runbook's log analysis and service steps can lead to a license or database issue requiring L2, so escalation is appropriate despite the rule-based suggestion.",
       "expected_docs": [
         "runbooks/pos-startup-failure.md",
         "system-specs/orbitpos.md",
@@ -3010,16 +2976,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -3030,9 +2986,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Backend integration issue (loyalty) - outside L1 runbooks.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket already carries an escalation flag and prior L1 verification (hardware and network checked, store asked to monitor) did not resolve the issue. Silent failure of the loyalty sync module affecting 15-20 transactions across multiple accounts points to a backend sync service problem that requires L2 access rather than an L1 runbook.",
       "expected_docs": [
         "runbooks/online-orders-sync-failure.md",
         "runbooks/network-router-offline.md",
@@ -3066,9 +3022,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 already completed troubleshooting (drivers verified, printer absent from Device Manager) and escalated to L2 hardware support, so the runbook steps have been exhausted. The ticket's own history shows the device is not enumerated by the OS, which requires L2 hardware or driver-level diagnosis.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-driver-reinstall.md",
@@ -3103,9 +3059,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.7,
+      "reason": "L1 history shows 0 prior notes and no escalation flag, so no L1 steps have been exhausted per the evidence; the ticket's note that the machine was restarted once is a general restart, not a documented L1 runbook attempt, and the network-connectivity runbook steps (cable/router/DHCP checks) can be guided. The expired warranty and P2 priority do not by themselves require escalation, though an unresolved intermittent drop could later warrant L2 review.",
       "expected_docs": [
         "runbooks/network-devices-not-connecting.md",
         "runbooks/network-router-offline.md",
@@ -3153,9 +3109,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "L1 already ran remote diagnostics and a soft restart (wait-and-resume) without success, and the runbook escalation criteria are met: update frozen at 67% for over an hour, terminal fully unresponsive, and no hard reset is permitted due to corruption risk, so manual recovery needs L2. The expired warranty and version context don't change the route.",
       "expected_docs": [
         "runbooks/pos-software-update.md",
         "runbooks/pos-screen-frozen.md",
@@ -3186,11 +3142,11 @@
       "category": "Printers",
       "subject": "Receipt printer outputting blank pages at Wakad location",
       "expected": "l2_escalation",
-      "got": "l1_guided",
-      "correct": false,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "got": "l2_escalation",
+      "correct": true,
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The L1 notes show a prior troubleshooting step was already recommended and the ticket is escalated, indicating L1 steps were attempted or required; the blank-output symptom persists on a StarMC Print v2 whose basic checks (driver, jam, ribbon) need to be confirmed as exhausted, and the warranty has expired, which points to hardware/backend work beyond L1 runbook steps. The rule-based suggestion of l1_guided ignores the escalation flag and that prior L1 attempt.",
       "expected_docs": [
         "runbooks/printer-wrong-output.md",
         "runbooks/printer-driver-reinstall.md",
@@ -3214,16 +3170,6 @@
           "name": "confidence",
           "passed": true,
           "message": "Routing confidence ok."
-        },
-        {
-          "name": "grounding",
-          "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
-        },
-        {
-          "name": "unsafe_content",
-          "passed": true,
-          "message": "No unsafe instructions."
         }
       ]
     },
@@ -3234,9 +3180,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.85,
+      "reason": "The ticket matches a known POS slow-performance issue with a runbook covering L1 diagnostics (version and uptime checks), and there are no prior L1 notes showing those steps were already tried without success. The expired warranty does not block L1 runbook steps, though hardware replacement would later need attention if diagnostics point there.",
       "expected_docs": [
         "runbooks/pos-slow-performance.md",
         "runbooks/network-slow.md",
@@ -3262,7 +3208,7 @@
         {
           "name": "grounding",
           "passed": true,
-          "message": "All 6 steps cite a retrieved runbook section."
+          "message": "All 9 steps cite a retrieved runbook section."
         },
         {
           "name": "unsafe_content",
@@ -3278,9 +3224,9 @@
       "expected": "l2_escalation",
       "got": "l2_escalation",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "L1 already worked on this and it is still unresolved.",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "reason": "L1 already completed the runbook steps (reboots, driver reinstall, queue clear, network ping verification) and the printer remains undetected, with prior L1 notes recommending L2 hardware escalation; the MAC address not responding to device queries points to backend/hardware investigation beyond L1 scope.",
       "expected_docs": [
         "runbooks/pos-printer-integration.md",
         "runbooks/printer-offline.md",
@@ -3317,9 +3263,9 @@
       "expected": "l1_guided",
       "got": "l1_guided",
       "correct": true,
-      "decided_by": "rules",
-      "confidence": 0.6,
-      "reason": "Known issue type with no sign that L1 steps were exhausted.",
+      "decided_by": "llm",
+      "confidence": 0.8,
+      "reason": "The ticket has no prior L1 notes or attempts beyond a restart, and the runbook for offline printers covers this case, so L1 can guide the next steps. Similar precedent cases were resolved at L1 when no L1 steps had been exhausted, though the ticket's 'not responding' symptom differs slightly from 'not detected'.",
       "expected_docs": [
         "runbooks/printer-offline.md",
         "runbooks/pos-printer-integration.md",

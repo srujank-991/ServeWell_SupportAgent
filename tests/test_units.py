@@ -26,7 +26,7 @@ def test_tokenize_drops_stopwords():
 def test_guardrails():
     assert not check_retrieval([])[0]
     assert not check_retrieval([{"score": 1.0}])[0]
-    assert check_retrieval([{"score": 10.0}])[0]
+    assert check_retrieval([{"score": 30.0}])[0]
     chunks = [{"id": "runbooks/x.md#1"}]
     assert check_grounding({"steps": [{"text": "do it", "source": "runbooks/x.md#1"}]}, chunks)[0]
     assert not check_grounding({"steps": [{"text": "do it", "source": "made-up"}]}, chunks)[0]

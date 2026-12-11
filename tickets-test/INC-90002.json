@@ -1,0 +1,21 @@
+{
+  "ticket_id": "INC-90002",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "submitted_by": "Test Submitter",
+  "contact_phone": "+91-70000-00000",
+  "date_opened": "2026-12-07T13:20:00+05:30",
+  "priority": "P2",
+  "category": "Printers",
+  "subcategory": "Offline",
+  "subject": "Printer not working",
+  "description": "The printer is not working. Please help.",
+  "asset_id": "PRN-9999-P9",
+  "system_version": "EpsonTM-T88VI v1.12",
+  "tags": [
+    "printer"
+  ],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": []
+}

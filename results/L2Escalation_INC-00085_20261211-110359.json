@@ -1,0 +1,207 @@
+{
+  "run_at": "2026-12-11T11:04:02",
+  "mode": "LLM",
+  "model": "claude-haiku-5-5",
+  "auto_approve": false,
+  "ticket": {
+    "ticket_id": "INC-00085",
+    "store_id": "SW-0060",
+    "store_name": "ServeWell - Satellite",
+    "submitted_by": "Krishnan Bhat",
+    "contact_phone": "+91-88489-18079",
+    "date_opened": "2025-11-24T17:34:00+05:30",
+    "priority": "P3",
+    "category": "POS",
+    "subcategory": "Screen Frozen",
+    "subject": "POS Terminal T1 Screen Frozen — Unable to Process Orders",
+    "description": "The main POS touchscreen terminal (POS-0060-T1) at the counter has become completely unresponsive since approximately 17:15 IST today. The display shows the order entry screen but does not respond to any touch inputs or keyboard commands. No error messages are displayed on screen. We have attempted the following troubleshooting steps: (1) soft restart of the terminal via the power button — screen remained frozen; (2) waited 5 minutes to allow potential background processes to complete — no change; (3) verified network connectivity to the router is active (LED lights are green); (4) attempted to log out by holding the logout button for 10 seconds — no response. The terminal is currently displaying the last transaction screen from 17:14 IST. This is impacting our service delivery as we have only one backup terminal available and are now facing delays during peak dinner service. System version is FoodTech POS v5.1.1. Asset details confirmed: POS-0060-T1 is the primary front counter terminal installed since March 2024.",
+    "asset_id": "POS-0060-T1",
+    "system_version": "FoodTech POS v5.1.1",
+    "tags": [
+      "pos",
+      "screen-frozen"
+    ],
+    "escalation_flag": false,
+    "related_tickets": [],
+    "ticket_history": [
+      {
+        "timestamp": "2025-11-24T17:42:15+05:30",
+        "actor": "L1 Agent",
+        "note": "Ticket received and acknowledged. Store confirmed screen is frozen with no touch response. Advised customer to power cycle the terminal completely and wait 2 minutes before restart."
+      },
+      {
+        "timestamp": "2025-11-24T17:51:30+05:30",
+        "actor": "L1 Agent",
+        "note": "Follow-up call conducted — power cycle completed but screen remains frozen on order entry screen. No visible error codes. Ticket assigned to L2 POS Technical team for remote diagnostics and potential hard reset."
+      }
+    ],
+    "resolution_notes": null,
+    "status": "Open"
+  },
+  "result": {
+    "ticket_id": "INC-00085",
+    "checks": [
+      {
+        "name": "retrieval",
+        "passed": true,
+        "message": "Runbook match ok (score 89.6)."
+      },
+      {
+        "name": "confidence",
+        "passed": true,
+        "message": "Routing confidence ok."
+      }
+    ],
+    "enriched": {
+      "warnings": [],
+      "asset_found": true,
+      "asset": {
+        "asset_id": "POS-0060-T1",
+        "store_id": "SW-0060",
+        "asset_type": "POS Terminal",
+        "make": "FoodTech POS",
+        "model": "FoodTech POS Terminal 1",
+        "system_version": "FoodTech POS v5.1.1",
+        "serial_number": "FT234913",
+        "install_date": "2023-06-05",
+        "last_service_date": "2023-03-02",
+        "warranty_expiry": "2026-06-05"
+      },
+      "store": {
+        "store_id": "SW-0060",
+        "store_name": "ServeWell - Satellite",
+        "city": "Ahmedabad",
+        "neighborhood": "Satellite",
+        "store_type": "corporate",
+        "region_manager": "Priya Shah",
+        "support_phone": "+91-94135-53540"
+      },
+      "sla": {
+        "priority": "P3",
+        "category": "POS",
+        "first_response_minutes": "60",
+        "resolution_target_minutes": "480",
+        "escalation_to_l2_minutes": "180"
+      },
+      "known_bugs": [],
+      "history_count": 2,
+      "description_length": 1030
+    },
+    "similar_cases": [
+      {
+        "id": "INC-00098",
+        "score": 96.04,
+        "routing": "l2_escalation",
+        "docs": [
+          "runbooks/pos-screen-frozen.md",
+          "system-specs/foodtech-pos.md",
+          "sop/escalation-procedure.md"
+        ],
+        "subject": "POS-0007-T2 touchscreen unresponsive and frozen since 21:30 IST"
+      },
+      {
+        "id": "INC-00087",
+        "score": 94.54,
+        "routing": "l2_escalation",
+        "docs": [
+          "runbooks/pos-screen-frozen.md",
+          "runbooks/pos-software-update.md",
+          "system-specs/foodtech-pos.md",
+          "sop/escalation-procedure.md"
+        ],
+        "subject": "POS Terminal T1 screen unresponsive—frozen on order confirmation page"
+      },
+      {
+        "id": "INC-00060",
+        "score": 85.51,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-screen-frozen.md",
+          "system-specs/orbitpos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS terminal T1 screen frozen - unable to process orders"
+      }
+    ],
+    "boosted_docs": [
+      "faq/pos-faq.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-software-update.md",
+      "sop/escalation-procedure.md",
+      "system-specs/foodtech-pos.md",
+      "system-specs/orbitpos.md"
+    ],
+    "retrieved": [
+      {
+        "id": "runbooks/pos-software-update.md#3",
+        "score": 89.56
+      },
+      {
+        "id": "runbooks/pos-screen-frozen.md#17",
+        "score": 84.5
+      },
+      {
+        "id": "runbooks/pos-screen-frozen.md#16",
+        "score": 84.06
+      },
+      {
+        "id": "runbooks/pos-software-update.md#17",
+        "score": 78.68
+      },
+      {
+        "id": "runbooks/pos-screen-frozen.md#15",
+        "score": 71.72
+      },
+      {
+        "id": "runbooks/pos-software-update.md#8",
+        "score": 69.8
+      },
+      {
+        "id": "system-specs/foodtech-pos.md#25",
+        "score": 66.99
+      },
+      {
+        "id": "faq/pos-faq.md#1",
+        "score": 66.53
+      },
+      {
+        "id": "runbooks/pos-software-update.md#16",
+        "score": 66.11
+      },
+      {
+        "id": "runbooks/pos-screen-frozen.md#9",
+        "score": 65.49
+      }
+    ],
+    "retrieved_docs": [
+      "runbooks/pos-software-update.md",
+      "runbooks/pos-screen-frozen.md",
+      "system-specs/foodtech-pos.md",
+      "faq/pos-faq.md"
+    ],
+    "routing": {
+      "routing": "l2_escalation",
+      "reason": "L1 already performed power cycling and follow-up, the terminal remains frozen with no error codes, and the prior L1 notes show ticket assignment to L2 POS Technical for remote diagnostics and hard reset. Runbook steps for this freeze have been tried without success, so it needs L2 diagnostics.",
+      "confidence": 0.93,
+      "source": "llm",
+      "signals": [
+        "history",
+        "long_description"
+      ],
+      "case_votes": {
+        "l2_escalation": 2,
+        "l1_guided": 1
+      },
+      "evidence": "TICKET:\nSubject: POS Terminal T1 Screen Frozen — Unable to Process Orders\nDescription: The main POS touchscreen terminal (POS-0060-T1) at the counter has become completely unresponsive since approximately 17:15 IST today. The display shows the order entry screen but does not respond to any touch inputs or keyboard commands. No error messages are displayed on screen. We have attempted the following troubleshooting steps: (1) soft restart of the terminal via the power button — screen remained frozen; (2) waited 5 minutes to allow potential background processes to complete — no change; (3) verified network connectivity to the router is active (LED lights are green); (4) attempted to log out by holding the logout button for 10 seconds — no response. The terminal is currently displaying the last transaction screen from 17:14 IST. This is impacting our service delivery as we have only one backup terminal available and are now facing delays during peak dinner service. System version is FoodTech POS v5.1.1. Asset details confirmed: POS-0060-T1 is the primary front counter terminal installed since March 2024.\nPriority: P3\nL1 history notes: 2\nPrior L1 notes: ['Ticket received and acknowledged. Store confirmed screen is frozen with no touch response. Advised customer to power cycle the terminal completely and wait 2 minutes before restart.', 'Follow-up call conducted — power cycle completed but screen remains frozen on order entry screen. No visible error codes. Ticket assigned to L2 POS Technical team for remote diagnostics and potential hard reset.']\nEscalation flag: False\n\nWARNINGS: none\n\nTOP RUNBOOK SECTIONS:\n[runbooks/pos-software-update.md#3]\n- Update progress bar frozen at any percentage (e.g., 45%, 67%, 92%) for >10 minutes\n- Error message displayed on terminal screen (e.g., \"Update Failed,\" \"Insufficient Storage,\" \"Network Error\")\n- Terminal screen goes black or shows only a blinking cursor during update\n- Update appears to complete but terminal fails to boot into normal POS interface\n- Terminal stuck in \"Update Mode\" with no responsiveness to touch or button input\n- Update log shows incomplete entries or repeated error messages\n- Cash drawer, card reader, or receipt printer unresponsive after partial update\n\n[runbooks/pos-screen-frozen.md#17]\nProvide L2 with the following details:\n\n1. **Terminal Details:**\n   - Store name and location\n   - Terminal serial number (on device label or in **Settings > System Information**)\n   - FoodTech POS version (visible in **Help > About**)\n   - OS version (from Task Manager or System Information)\n   - Hardware model (e.g., \"FoodTech 15-inch Touch Terminal\")\n\n2. **Incident Timeline:**\n   - Exact date and time the freeze began\n   - What was displayed on screen (menu, transaction detail, dashboard)\n   - What action triggered the freeze (if known)\n   - How long the terminal has been unresponsive\n\n3. *\n\n[runbooks/pos-screen-frozen.md#16]\n**Escalate immediately if any of the following conditions are met:**\n\n- **Unresponsive after three resolution attempts:** The system remains frozen after (1) application restart, (2) force-quit and restart, and (3) full OS reboot.\n- **Hardware diagnostics indicate touch panel failure:** Touch hardware does not respond in the Diagnostics Portal hardware test.\n- **Active transactions are open and cannot be safely closed:** Staff reports unsaved sales or open register that cannot be closed without risking data loss.\n- **OS-level symptoms persist after reboot:** Task Manager shows runaway processe\n\nSIMILAR SOLVED CASES:\nCASE 1 (POS / Screen Frozen, similarity 96.0)\n  Problem: POS-0007-T2 touchscreen unresponsive and frozen since 21:30 IST - The main ordering terminal (POS-0007-T2) at the Lajpat Nagar location has become completely unresponsive as of 21:30 IST on 15-Mar-2026. The screen is displaying the last transaction summary from a customer order but will not accept any touch input or respond to the physical power button. The device\n  L1 notes before escalation: 2\n  Routed to: l2_escalation (reason: Device is completely unresponsive to all troubleshooting attempts (force restart, cable verification, network diagnostics failed). Remote support tools cannot establish connection. Hardware-level intervention required for frozen touchscreen terminal during peak business hours.)\n  What fixed it / why it moved on: Escalate to hardware support team for on-site diagnostic and potential device replacement or repair of POS-0007-T2. The terminal requires physical inspection and hardware troubleshooting as it is unresponsive to standard software recovery procedures and remote diagnostics. Ensure backup terminal (POS-0007-T1) remains operational while primary unit is serviced.\n  Runbooks used: runbooks/pos-screen-frozen.md, system-specs/foodtech-pos.md, sop/escalation-procedure.md\n\nCASE 2 (POS / Screen Frozen, similarity 94.5)\n  Problem: POS Terminal T1 screen unresponsive—frozen on order confirmation page - The POS terminal (POS-0019-T1) at counter 1 has become completely unresponsive as of 09:35 AM today. The touchscreen is frozen on the order confirmation page and does not respond to any taps or input. The system remains powered on with no error messages visible; the display shows the last order (Ord\n  L1 notes before escalation: 2\n  Routed to: l2_escalation (reason: Intermittent recurring freeze after restart with customer impact requires L2 diagnostics for memory leaks, thermal throttling, or software bugs; already correctly escalated but agent should guide L2 on diagnostic priorities.)\n  What fixed it / why it moved on: L2 should review system logs and memory/thermal data to identify root cause (likely memory leak or thermal throttling in FoodTech POS v5.1.1), apply available patches, and consider downgrade or hardware replacement if software fix unavailable. Implement monitoring to detect recurrence and coordinate with store for alternative counter assignment during troubleshooting.\n  Runbooks used: runbooks/pos-screen-frozen.md, runbooks/pos-software-update.md, system-specs/foodtech-pos.md, sop/escalation-procedure.md\n\nCASE 3 (POS / Screen Frozen, similarity 85.5)\n  Problem: POS terminal T1 screen frozen - unable to process orders - The POS terminal at counter 1 (POS-0071-T1) has become unresponsive. The screen is displaying the last order entry screen but is not accepting any keyboard or touch input. The terminal was operational this morning but froze approximately 15 minutes ago during peak breakfast service. A soft reboot wa\n  L1 notes before escalation: 0\n  Routed to: l1_guided\n  What fixed it / why it moved on: Follow the pos-screen-frozen runbook which should include: (1) verify power state and attempt hard reboot by disconnecting power for 30 seconds, (2) check for stuck processes in OrbitPOS v2.0 and force-quit if needed, (3) restart the POS application, and (4) verify the terminal is accepting input and can process test transactions. If these steps fail, escalate to L2.\n  Runbooks used: runbooks/pos-screen-frozen.md, system-specs/orbitpos.md, faq/pos-faq.md\n\nRULE-BASED SUGGESTION: l2_escalation (L1 already worked on this and it is still unresolved.)",
+      "rule_suggestion": "l2_escalation"
+    },
+    "guidance": null,
+    "summary": "Ticket INC-00085 | P3 | POS Terminal T1 Screen Frozen — Unable to Process Orders\nRouting: l2_escalation - L1 already performed power cycling and follow-up, the terminal remains frozen with no error codes, and the prior L1 notes show ticket assignment to L2 POS Technical for remote diagnostics and hard reset. Runbook steps for this freeze have been tried without success, so it needs L2 diagnostics.\nSLA: first response 60 min, resolve 480 min, escalate to L2 after 180 min",
+    "action_results": [
+      {
+        "status": "done",
+        "action": "escalate_to_l2"
+      }
+    ]
+  }
+}

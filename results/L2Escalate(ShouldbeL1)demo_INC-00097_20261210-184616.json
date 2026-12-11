@@ -1,0 +1,198 @@
+{
+  "run_at": "2026-12-10T18:47:00",
+  "mode": "LLM",
+  "model": "claude-haiku-5-5",
+  "auto_approve": true,
+  "ticket": {
+    "ticket_id": "INC-00097",
+    "store_id": "SW-0096",
+    "store_name": "ServeWell - Bandra West",
+    "submitted_by": "Swathi Banerjee",
+    "contact_phone": "+91-78828-64627",
+    "date_opened": "2026-01-17T11:17:00+05:30",
+    "priority": "P3",
+    "category": "POS",
+    "subcategory": "Slow Performance",
+    "subject": "POS terminal T1 running very slow during peak hours",
+    "description": "Terminal POS-0096-T1 is lagging heavily - orders taking 3-4 seconds to process. Affecting checkout speed during lunch rush. Please check and fix ASAP.",
+    "asset_id": "POS-0096-T1",
+    "system_version": "OrbitPOS v2.0",
+    "tags": [
+      "pos",
+      "slow-performance"
+    ],
+    "escalation_flag": true,
+    "related_tickets": [],
+    "ticket_history": [
+      {
+        "timestamp": "2026-01-17T11:45:00+05:30",
+        "actor": "L1 Agent",
+        "note": "Cleared POS cache and restarted terminal. Performance restored to normal."
+      }
+    ],
+    "resolution_notes": "Cache memory overflow identified and cleared. Terminal restarted successfully. POS responsiveness returned to baseline within acceptable range.",
+    "status": "Closed"
+  },
+  "result": {
+    "ticket_id": "INC-00097",
+    "checks": [
+      {
+        "name": "retrieval",
+        "passed": true,
+        "message": "Runbook match ok (score 42.7)."
+      },
+      {
+        "name": "confidence",
+        "passed": true,
+        "message": "Routing confidence ok."
+      }
+    ],
+    "enriched": {
+      "warnings": [],
+      "asset_found": true,
+      "asset": {
+        "asset_id": "POS-0096-T1",
+        "store_id": "SW-0096",
+        "asset_type": "POS Terminal",
+        "make": "OrbitPOS",
+        "model": "OrbitPOS Terminal 1",
+        "system_version": "OrbitPOS v2.0",
+        "serial_number": "FT245939",
+        "install_date": "2023-10-10",
+        "last_service_date": "2023-09-13",
+        "warranty_expiry": "2026-10-10"
+      },
+      "store": {
+        "store_id": "SW-0096",
+        "store_name": "ServeWell - Bandra West",
+        "city": "Mumbai",
+        "neighborhood": "Bandra West",
+        "store_type": "franchise",
+        "region_manager": "Pallavi Trivedi",
+        "support_phone": "+91-71706-55870"
+      },
+      "sla": {
+        "priority": "P3",
+        "category": "POS",
+        "first_response_minutes": "60",
+        "resolution_target_minutes": "480",
+        "escalation_to_l2_minutes": "180"
+      },
+      "known_bugs": [
+        "Drawer auto-open on void (Yes — config flag DRAWER_VOID=0)"
+      ],
+      "history_count": 1,
+      "description_length": 150
+    },
+    "similar_cases": [
+      {
+        "id": "INC-00216",
+        "score": 54.33,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-slow-performance.md",
+          "system-specs/foodtech-pos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS Terminal T1 running very slow during peak hours"
+      },
+      {
+        "id": "INC-00207",
+        "score": 50.9,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-slow-performance.md",
+          "runbooks/network-slow.md",
+          "system-specs/foodtech-pos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS terminal T1 running very slow during peak hours"
+      },
+      {
+        "id": "INC-00308",
+        "score": 39.42,
+        "routing": "l1_guided",
+        "docs": [
+          "runbooks/pos-slow-performance.md",
+          "runbooks/network-slow.md",
+          "system-specs/foodtech-pos.md",
+          "faq/pos-faq.md"
+        ],
+        "subject": "POS terminal running slow during peak hours"
+      }
+    ],
+    "boosted_docs": [
+      "faq/pos-faq.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-slow-performance.md",
+      "system-specs/foodtech-pos.md"
+    ],
+    "retrieved": [
+      {
+        "id": "runbooks/pos-slow-performance.md#14",
+        "score": 42.73
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#3",
+        "score": 37.66
+      },
+      {
+        "id": "faq/pos-faq.md#1",
+        "score": 36.86
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#8",
+        "score": 35.41
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#2",
+        "score": 33.9
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#10",
+        "score": 32.66
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#12",
+        "score": 30.95
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#15",
+        "score": 30.06
+      },
+      {
+        "id": "runbooks/pos-slow-performance.md#6",
+        "score": 29.5
+      },
+      {
+        "id": "system-specs/foodtech-pos.md#6",
+        "score": 29.35
+      }
+    ],
+    "retrieved_docs": [
+      "runbooks/pos-slow-performance.md",
+      "faq/pos-faq.md",
+      "system-specs/foodtech-pos.md"
+    ],
+    "routing": {
+      "routing": "l2_escalation",
+      "reason": "L1 already cleared the POS cache and restarted the terminal, which restored performance, and the ticket is flagged for escalation with L1 history showing those steps were tried; the issue recurring under peak load after standard L1 steps warrants L2 review rather than repeating the L1 runbook. The similar precedent cases had zero prior L1 notes, so they do not apply to this ticket's facts.",
+      "confidence": 0.85,
+      "source": "llm",
+      "signals": [],
+      "case_votes": {
+        "l1_guided": 3
+      },
+      "evidence": "TICKET:\nSubject: POS terminal T1 running very slow during peak hours\nDescription: Terminal POS-0096-T1 is lagging heavily - orders taking 3-4 seconds to process. Affecting checkout speed during lunch rush. Please check and fix ASAP.\nPriority: P3\nL1 history notes: 1\nPrior L1 notes: ['Cleared POS cache and restarted terminal. Performance restored to normal.']\nEscalation flag: True\n\nWARNINGS: none\n\nTOP RUNBOOK SECTIONS:\n[runbooks/pos-slow-performance.md#14]\n**If processes are consuming >20% CPU:**\n\n1. In **Settings** → **Performance** → **Running Processes**, identify the offending process\n2. Select the process and choose **Restart Process** (not \"Force Quit\")\n3. Wait 30 seconds for the process to restart\n4. Retest transaction performance\n5. **Note**: If the same process continually spikes CPU, escalate to L2 immediately\n\n[runbooks/pos-slow-performance.md#3]\n- Noticeable lag (>2 seconds) when entering menu items or customer data\n- Transaction processing time exceeds 10 seconds\n- Unresponsive touchscreen or keyboard input\n- Menu navigation delays or freezing\n- Frequent \"Please Wait\" screens lasting >5 seconds\n- Terminal becomes responsive again after manual restart\n- Issue worsens progressively over weeks or months\n\n[faq/pos-faq.md#1]\n**Q: What POS systems does ServeWell support?**\nA: We support FoodTech POS versions 4.2.x and 5.1.x, and OrbitPOS version 2.x. Check your system's splash screen or Settings menu to confirm your version. If you're unsure which system your store uses, contact the IT Help Desk with your store location.\n\n**Q: When should I restart the POS system?**\nA: Perform a full POS restart once daily, ideally during your slowest service period (typically early morning or between lunch and dinner). A daily restart clears temporary cache, prevents memory leaks, and reduces system crashes. Always notify your tea\n\nSIMILAR SOLVED CASES:\nCASE 1 (POS / Slow Performance, similarity 54.3)\n  Problem: POS Terminal T1 running very slow during peak hours - Terminal 1 is extremely sluggish, taking 10+ seconds to process orders. Affecting service speed. Restarted once but issue persists.\n  L1 notes before escalation: 0\n  Routed to: l1_guided\n  What fixed it / why it moved on: Follow the pos-slow-performance runbook to diagnose the issue, which may include checking system resources, clearing cache, verifying network connectivity, and reviewing system logs. If basic troubleshooting (restart, cache clear, network check) does not resolve the issue within the runbook's scope, escalate to L2 for deeper investigation or hardware diagnostics.\n  Runbooks used: runbooks/pos-slow-performance.md, system-specs/foodtech-pos.md, faq/pos-faq.md\n\nCASE 2 (POS / Slow Performance, similarity 50.9)\n  Problem: POS terminal T1 running very slow during peak hours - Terminal POS-0110-T1 is freezing and taking 10-15 seconds to process orders. Happening mainly during lunch rush. Staff can't keep up with customers. Restart helps temporarily but issue returns within an hour.\n  L1 notes before escalation: 0\n  Routed to: l1_guided\n  What fixed it / why it moved on: Agent should retrieve the pos-slow-performance.md runbook to guide through systematic diagnostics including memory/CPU checks, background process review, database optimization, and network latency verification. If diagnostics reveal hardware limitations or persistent database issues after basic troubleshooting, escalate to L2. Otherwise, implement recommended performance optimization steps and verify resolution during peak hours.\n  Runbooks used: runbooks/pos-slow-performance.md, runbooks/network-slow.md, system-specs/foodtech-pos.md, faq/pos-faq.md\n\nCASE 3 (POS / Slow Performance, similarity 39.4)\n  Problem: POS terminal running slow during peak hours - Terminal T1 at Devanahalli store is experiencing sluggish performance. Orders are taking longer to process and the system is occasionally freezing up.\n  L1 notes before escalation: 0\n  Routed to: l1_guided\n  What fixed it / why it moved on: Agent should retrieve the pos-slow-performance runbook and guide the store staff through diagnostic steps such as checking system resource usage, verifying network connectivity, clearing cache/temporary files, and monitoring terminal T1 during peak hours. If initial troubleshooting doesn't resolve the issue, escalation to L2 may be warranted.\n  Runbooks used: runbooks/pos-slow-performance.md, runbooks/network-slow.md, system-specs/foodtech-pos.md, faq/pos-faq.md\n\nRULE-BASED SUGGESTION: l1_guided (Known issue type with no sign that L1 steps were exhausted.)",
+      "rule_suggestion": "l1_guided"
+    },
+    "guidance": null,
+    "summary": "Ticket INC-00097 | P3 | POS terminal T1 running very slow during peak hours\nRouting: l2_escalation - L1 already cleared the POS cache and restarted the terminal, which restored performance, and the ticket is flagged for escalation with L1 history showing those steps were tried; the issue recurring under peak load after standard L1 steps warrants L2 review rather than repeating the L1 runbook. The similar precedent cases had zero prior L1 notes, so they do not apply to this ticket's facts.\nSLA: first response 60 min, resolve 480 min, escalate to L2 after 180 min\nKnown bug for this version: Drawer auto-open on void (Yes — config flag DRAWER_VOID=0)",
+    "action_results": [
+      {
+        "status": "done",
+        "action": "escalate_to_l2"
+      }
+    ]
+  }
+}
